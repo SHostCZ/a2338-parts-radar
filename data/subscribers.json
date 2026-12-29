@@ -2,12 +2,12 @@
   "emails": [
     {
       "email": "sima.jirousek@gmail.com",
-      "welcomed": false,
+      "welcomed": true,
       "notifyNew": true,
       "notifyRemoved": true,
       "notifyDaily": true,
       "includeM1": false
     }
   ],
-  "lastDailyDigestDate": ""
+  "lastDailyDigestDate": "2026-12-29"
 }

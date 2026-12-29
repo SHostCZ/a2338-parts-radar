@@ -440,11 +440,25 @@ async function main() {
     }
   }
 
-  // 3. Detect DISAPPEARED listings (only for sources that succeeded right now, ignoring old iFixit articles)
-  const currentIds = new Set(snapshot.listings.map((l) => l.id));
-  const healthySources = new Set(
-    snapshot.sources.filter((s) => s.ok).map((s) => s.source)
+  // Preserve existing listings from sources that failed or returned 0 items (e.g. cloud-IP-blocked Aukro/eBay/Kleinanzeigen)
+  const workingSources = new Set(
+    snapshot.sources.filter((s) => s.ok && s.count > 0).map((s) => s.source)
   );
+  if (previous?.listings?.length) {
+    const mergedMap = new Map(snapshot.listings.map((l) => [l.id, l]));
+    for (const prevItem of previous.listings) {
+      if (!workingSources.has(prevItem.source) && !mergedMap.has(prevItem.id)) {
+        mergedMap.set(prevItem.id, prevItem);
+      }
+    }
+    snapshot.listings = Array.from(mergedMap.values()).sort(
+      (a, b) => b.relevanceScore - a.relevanceScore
+    );
+  }
+
+  // 3. Detect DISAPPEARED listings (only for sources that actually returned >0 active items right now)
+  const currentIds = new Set(snapshot.listings.map((l) => l.id));
+  const healthySources = workingSources;
   const disappearedListings = (previous?.listings ?? []).filter((old) => {
     if (currentIds.has(old.id) || !healthySources.has(old.source)) return false;
     if (

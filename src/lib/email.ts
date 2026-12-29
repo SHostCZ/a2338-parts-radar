@@ -131,6 +131,8 @@ function wrapEmailLayout(params: {
   rowsHtml: string;
   appUrl?: string;
 }): string {
+  const resolvedAppUrl =
+    params.appUrl?.trim() || "https://a2338-parts-radar.vercel.app";
   return `
     <!DOCTYPE html>
     <html lang="cs">
@@ -146,7 +148,11 @@ function wrapEmailLayout(params: {
         ${params.rowsHtml}
         <tr>
           <td style="padding-top:16px;font-size:12px;color:#64748b;">
-            ${params.appUrl ? `<p style="margin:0 0 8px;"><a href="${escapeHtml(params.appUrl)}" style="color:#1d4ed8;font-weight:600;">Otevřít webovou aplikaci A2338 Radar &rarr;</a></p>` : ""}
+            <p style="margin:0 0 8px;">
+              <a href="${escapeHtml(resolvedAppUrl)}" style="display:inline-block;padding:8px 14px;background:#1d4ed8;color:#ffffff;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;">
+                Otevřít hlídací web A2338 Radar &rarr;
+              </a>
+            </p>
             <p style="margin:0;">A2338 M2 Parts Radar · Základní deska M2 = 820-02773 (M1 = 820-02020 není kompatibilní).</p>
           </td>
         </tr>

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T17:18:29.467Z",
+  "updatedAt": "2026-12-29T17:27:24.339Z",
   "sources": [
     {
       "source": "bazos",
@@ -7,7 +7,7 @@
       "type": "bazar",
       "ok": true,
       "count": 8,
-      "durationMs": 2645,
+      "durationMs": 1497,
       "searchUrl": "https://pc.bazos.cz/?hledat=A2338&rubriky=pc&hlokalita=&humkreis=25&cenaod=&cenado=&Submit=Hledat&order="
     },
     {
@@ -16,7 +16,7 @@
       "type": "bazar",
       "ok": true,
       "count": 15,
-      "durationMs": 2573,
+      "durationMs": 1354,
       "searchUrl": "https://pc.bazos.sk/?hledat=A2338&rubriky=pc&hlokalita=&humkreis=25&cenaod=&cenado=&Submit=Hledat&order="
     },
     {
@@ -25,7 +25,7 @@
       "type": "bazar",
       "ok": true,
       "count": 7,
-      "durationMs": 1503,
+      "durationMs": 936,
       "searchUrl": "https://www.sbazar.cz/hledej/A2338"
     },
     {
@@ -34,7 +34,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 1171,
+      "durationMs": 1132,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://aukro.cz/vysledky-vyhledavani?text=A2338"
     },
@@ -44,7 +44,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 1452,
+      "durationMs": 750,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.de/sch/i.html?_nkw=820-02773+OR+A2338+M2+logic+board&_sop=10"
     },
@@ -54,7 +54,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 1673,
+      "durationMs": 750,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.co.uk/sch/i.html?_nkw=820-02773+OR+A2338+M2+logic+board&_sop=10"
     },
@@ -64,7 +64,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 1751,
+      "durationMs": 858,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.com/sch/i.html?_nkw=820-02773+A2338+M2+logic+board&_sop=10"
     },
@@ -74,7 +74,7 @@
       "type": "bazar",
       "ok": true,
       "count": 0,
-      "durationMs": 2545,
+      "durationMs": 1331,
       "searchUrl": "https://www.kleinanzeigen.de/s-a2338-m2/k0"
     },
     {
@@ -83,7 +83,7 @@
       "type": "eshop",
       "ok": false,
       "count": 0,
-      "durationMs": 2545,
+      "durationMs": 1199,
       "error": "HTTP 404 Not Found",
       "searchUrl": "https://appleparts.io/search?q=820-02773"
     },
@@ -93,7 +93,7 @@
       "type": "eshop",
       "ok": true,
       "count": 6,
-      "durationMs": 2290,
+      "durationMs": 976,
       "searchUrl": "https://www.ifixit.com/Search?doctype=product&query=A2338+M2"
     },
     {
@@ -102,7 +102,7 @@
       "type": "eshop",
       "ok": true,
       "count": 0,
-      "durationMs": 2146,
+      "durationMs": 929,
       "searchUrl": "https://www.replacebase.eu/catalogsearch/result/?q=A2338+M2"
     },
     {
@@ -111,7 +111,7 @@
       "type": "eshop",
       "ok": true,
       "count": 0,
-      "durationMs": 2386,
+      "durationMs": 1130,
       "searchUrl": "https://www.fixshop.cz/vyhledavani/?q=A2338"
     }
   ],
@@ -139,7 +139,7 @@
       "specs": {},
       "relevanceScore": 97,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -169,7 +169,7 @@
       },
       "relevanceScore": 78,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos",
@@ -198,7 +198,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -227,7 +227,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -256,7 +256,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -285,7 +285,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -314,7 +314,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -343,7 +343,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -372,7 +372,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:45:39.946Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "sbazar",
@@ -398,7 +398,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "sbazar",
@@ -424,7 +424,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "sbazar",
@@ -450,7 +450,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "sbazar",
@@ -478,7 +478,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "sbazar",
@@ -507,7 +507,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos",
@@ -535,7 +535,7 @@
       "specs": {},
       "relevanceScore": 69,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos",
@@ -561,7 +561,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos",
@@ -588,7 +588,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -615,7 +615,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -639,7 +639,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "sbazar",
@@ -663,7 +663,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "sbazar",
@@ -690,7 +690,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "ifixit",
@@ -713,7 +713,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos",
@@ -742,7 +742,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos",
@@ -771,7 +771,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -781,9 +781,9 @@
       "title": "MacBook Pro 13\" M2 2022, 8 GB/256 GB, Touch Bar, Space Gray",
       "description": "💻 Predávam macbook pro 13\" s čipom Apple M2 z roku 2022, farba Space Gray ⚙️ Parametre: procesor: Apple M2 (8-jadrový CPU, 10-jadrový GPU) Pamäť RAM: 8 GB Úložisko: 256 GB SSD Displej: 13,3\" Retina, 2560 × 1600 Touch Bar a Touch ID - plne funkčné Slovenská klávesnica macOS Tahoe 26.7.3 ...",
       "url": "https://pc.bazos.sk/inzerat/198291748/macbook-pro-13-m2-2022-8-gb256-gb-touch-bar-space-gray.php",
-      "imageUrl": "https://www.bazos.sk/img/1t/748/198291748.jpg?t=1798549315",
-      "priceRaw": "575 €",
-      "priceCzk": 14490,
+      "imageUrl": "https://www.bazos.sk/img/1t/748/198291748.jpg?t=1798565133",
+      "priceRaw": "570 €",
+      "priceCzk": 14364,
       "currency": "EUR",
       "location": "SK · Košice040 01",
       "postedAt": "TOP - [14.12. 2026",
@@ -800,7 +800,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "ifixit",
@@ -825,7 +825,7 @@
       "specs": {},
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -853,7 +853,7 @@
       },
       "relevanceScore": 31,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos",
@@ -879,7 +879,7 @@
       },
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "ifixit",
@@ -902,7 +902,7 @@
       "specs": {},
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "ifixit",
@@ -925,7 +925,7 @@
       "specs": {},
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos",
@@ -954,7 +954,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -983,7 +983,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -1012,7 +1012,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -1038,7 +1038,7 @@
       "specs": {},
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "bazos_sk",
@@ -1064,7 +1064,7 @@
       "specs": {},
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
       "source": "ifixit",
@@ -1089,7 +1089,7 @@
       "specs": {},
       "relevanceScore": 0,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:18:29.467Z"
+      "lastSeenAt": "2026-12-29T17:27:24.339Z"
     }
   ],
   "seenIds": [

@@ -52,12 +52,12 @@ jobs:
 
       - name: Commit updated data if changed
         run: |
-          if git diff --quiet data/listings.json data/subscribers.json; then
+          if git diff --quiet data/listings.json data/subscribers.json data/favorites.json; then
             echo "Žádné změny v data/."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/listings.json data/subscribers.json
+            git add data/listings.json data/subscribers.json data/favorites.json
             git commit -m "chore: aktualizace nabídek a stavu hlídače A2338 M2"
             git push
           fi

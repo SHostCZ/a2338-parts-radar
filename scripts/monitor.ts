@@ -21,6 +21,38 @@ import type {
 
 const SNAPSHOT_PATH = path.join(process.cwd(), "data", "listings.json");
 const SUBSCRIBERS_PATH = path.join(process.cwd(), "data", "subscribers.json");
+const FAVORITES_PATH = path.join(process.cwd(), "data", "favorites.json");
+
+interface StoredFavoriteItem {
+  id: string;
+  source: string;
+  sourceLabel: string;
+  title: string;
+  url: string;
+  priceRaw: string;
+  priceCzk: number | null;
+  imageUrl?: string | null;
+  description?: string;
+  note?: string;
+  isActive: boolean;
+  addedAt: string;
+  removedAt?: string | null;
+}
+
+interface FavoritesFile {
+  byEmail: Record<string, StoredFavoriteItem[]>;
+}
+
+async function loadFavoritesFile(): Promise<FavoritesFile> {
+  try {
+    const raw = await readFile(FAVORITES_PATH, "utf-8");
+    const parsed = JSON.parse(raw) as FavoritesFile;
+    if (parsed && typeof parsed.byEmail === "object") return parsed;
+  } catch {
+    // ignore
+  }
+  return { byEmail: {} };
+}
 
 interface SubscriberEntry {
   email: string;
@@ -422,6 +454,60 @@ async function main() {
   // Also check Supabase saved favorites removals if Supabase is configured
   await processSupabaseFavoriteRemovals(snapshot);
 
+  // 3B. Check per-email favorites stored in data/favorites.json
+  const favoritesFile = await loadFavoritesFile();
+  let favoritesDirty = false;
+  const nowIsoFav = new Date().toISOString();
+
+  for (const [emailKey, favList] of Object.entries(favoritesFile.byEmail)) {
+    const removedForThisEmail: StoredFavoriteItem[] = [];
+    for (const fav of favList) {
+      if (!fav.isActive) continue;
+      if (currentIds.has(fav.id)) continue;
+      if (!healthySources.has(fav.source as Listing["source"])) continue;
+
+      const gone = await isUrlExplicitlyGone(fav.url);
+      if (gone || !currentIds.has(fav.id)) {
+        fav.isActive = false;
+        fav.removedAt = nowIsoFav;
+        favoritesDirty = true;
+        removedForThisEmail.push(fav);
+      }
+    }
+
+    if (removedForThisEmail.length > 0) {
+      try {
+        const res = await sendRemovedFavoritesEmail(
+          removedForThisEmail.map((f) => ({
+            user_id: emailKey,
+            listing_id: f.id,
+            source: f.source,
+            source_label: f.sourceLabel,
+            title: f.title,
+            url: f.url,
+            price_raw: f.priceRaw,
+            price_czk: f.priceCzk,
+            image_url: f.imageUrl ?? null,
+            note: f.note ?? "",
+            is_active: false,
+            missing_count: 1,
+            last_seen_at: f.addedAt,
+            removed_at: nowIsoFav,
+            removed_notified_at: nowIsoFav,
+          })),
+          emailKey
+        );
+        console.log(
+          `[monitor] Zmizelé oblíbené (JSON) -> ${emailKey}: ${
+            res.sent ? `odesláno (${removedForThisEmail.length} ks)` : res.reason
+          }`
+        );
+      } catch (err) {
+        console.error(`[monitor] Chyba při odesílání zmizelých oblíbených pro ${emailKey}:`, err);
+      }
+    }
+  }
+
   // 4. Daily Digest (1× per day, at/after 08:00 Prague time OR when FORCE_DAILY_DIGEST=true)
   // Sends TWO separate emails: (1) all favorites, (2) all active listings
   const { dateStr: todayPrague, hour: pragueHour } = getPragueDateAndHour();
@@ -438,9 +524,19 @@ async function main() {
     for (const sub of subscribers.emails) {
       if (!sub.notifyDaily) continue;
 
-      const userFavs = (
-        supabaseFavsByEmail.get(sub.email.toLowerCase()) ?? []
-      ).map((f) => ({
+      const emailLower = sub.email.toLowerCase();
+      const jsonFavs = (favoritesFile.byEmail[emailLower] ?? []).map((f) => ({
+        title: f.title,
+        url: f.url,
+        sourceLabel: f.sourceLabel,
+        priceRaw: f.priceRaw,
+        priceCzk: f.priceCzk,
+        imageUrl: f.imageUrl,
+        description: f.description,
+        note: f.note,
+        isActive: f.isActive,
+      }));
+      const sbFavs = (supabaseFavsByEmail.get(emailLower) ?? []).map((f) => ({
         title: f.title,
         url: f.url,
         sourceLabel: f.source_label,
@@ -450,6 +546,7 @@ async function main() {
         note: f.note,
         isActive: f.is_active,
       }));
+      const userFavs = jsonFavs.length > 0 ? jsonFavs : sbFavs;
 
       const activeForUser = snapshot.listings.filter((item) =>
         matchesNotificationCriteria(item, {
@@ -491,6 +588,16 @@ async function main() {
       subscribers.lastDailyDigestDate = todayPrague;
       subscribersDirty = true;
     }
+  }
+
+  if (favoritesDirty) {
+    await mkdir(path.dirname(FAVORITES_PATH), { recursive: true });
+    await writeFile(
+      FAVORITES_PATH,
+      JSON.stringify(favoritesFile, null, 2) + "\n",
+      "utf-8"
+    );
+    console.log(`[monitor] Uložen aktualizovaný stav oblíbených do ${FAVORITES_PATH}`);
   }
 
   // Persist updated subscribers state (welcomed flags & lastDailyDigestDate)

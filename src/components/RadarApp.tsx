@@ -12,11 +12,13 @@ import {
   ExternalLink,
   EyeOff,
   Heart,
+  Mail,
   MapPin,
   RefreshCw,
   Search,
   StickyNote,
   User as UserIcon,
+  X,
 } from "lucide-react";
 import AuthModal from "@/components/AuthModal";
 import EmailSettingsModal from "@/components/EmailSettingsModal";
@@ -122,6 +124,9 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showHiddenBanner, setShowHiddenBanner] = useState(false);
   const [activeEmail, setActiveEmail] = useState<string>("");
+  const [knownEmails, setKnownEmails] = useState<string[]>([]);
+  const [pendingFavItem, setPendingFavItem] = useState<Listing | null>(null);
+  const [favEmailInput, setFavEmailInput] = useState("");
   const didAutoScanRef = useRef(false);
   const noteTimersRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
@@ -140,6 +145,9 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
         const savedHidden = localStorage.getItem(STORAGE_KEYS.hidden);
         if (savedHidden) setHiddenIds(JSON.parse(savedHidden));
 
+        const savedEmail = localStorage.getItem("a2338_radar_active_email_v1");
+        if (savedEmail) setActiveEmail(savedEmail);
+
         const prevVisit = localStorage.getItem(STORAGE_KEYS.lastVisit);
         setLastVisitIso(prevVisit);
         localStorage.setItem(STORAGE_KEYS.lastVisit, new Date().toISOString());
@@ -151,6 +159,50 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
       cancelled = true;
     };
   }, []);
+
+  // Load known subscriber emails and cloud-stored favorites for activeEmail
+  useEffect(() => {
+    let active = true;
+    void fetch("/api/subscribers", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d: { emails?: string[] }) => {
+        if (active && Array.isArray(d.emails)) setKnownEmails(d.emails);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const targetEmail = (user?.email || activeEmail).trim().toLowerCase();
+    if (!targetEmail || !targetEmail.includes("@")) return;
+    let active = true;
+    void fetch(`/api/favorites?email=${encodeURIComponent(targetEmail)}`, {
+      cache: "no-store",
+    })
+      .then((r) => r.json())
+      .then(
+        (d: {
+          favorites?: Array<{ id: string; note?: string }>;
+        }) => {
+          if (!active || !Array.isArray(d.favorites) || d.favorites.length === 0) return;
+          const serverIds = d.favorites.map((f) => f.id);
+          setFavorites((prev) => Array.from(new Set([...serverIds, ...prev])));
+          const serverNotes: Record<string, string> = {};
+          for (const f of d.favorites) {
+            if (f.note) serverNotes[f.id] = f.note;
+          }
+          if (Object.keys(serverNotes).length > 0) {
+            setNotes((prev) => ({ ...prev, ...serverNotes }));
+          }
+        }
+      )
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [user?.email, activeEmail]);
 
   // Load user cloud data from Supabase
   const loadCloudData = useCallback(async (signedInUser: User) => {
@@ -278,7 +330,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
     }
   }, [initialSnapshot, triggerLiveScan]);
 
-  const toggleFavorite = (item: Listing) => {
+  const commitFavoriteToggle = (item: Listing, targetEmail: string) => {
     const alreadyFav = favorites.includes(item.id);
     const next = alreadyFav
       ? favorites.filter((x) => x !== item.id)
@@ -327,47 +379,42 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
       }
     }
 
-    // Send "Added to favorites + full list" email when adding a new favorite
-    if (!alreadyFav) {
-      const currentPool = snapshot?.listings ?? [];
-      const nextFavItems = next
-        .map((id) => {
-          if (id === item.id) return item;
-          return currentPool.find((l) => l.id === id);
-        })
-        .filter((x): x is Listing => Boolean(x))
-        .map((l) => ({
-          title: l.title,
-          url: l.url,
-          sourceLabel: l.sourceLabel,
-          priceRaw: l.priceRaw,
-          priceCzk: l.priceCzk,
-          imageUrl: l.imageUrl ?? null,
-          description: l.description,
-          note: notes[l.id] ?? "",
-        }));
-
-      void fetch("/api/favorites/notify", {
+    // Persist favorite per email in data/favorites.json (via /api/favorites) and send confirmation email on add
+    if (targetEmail && targetEmail.includes("@")) {
+      void fetch("/api/favorites", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          toEmail: user?.email || activeEmail || undefined,
-          addedItem: {
+          email: targetEmail,
+          action: alreadyFav ? "remove" : "add",
+          item: {
+            id: item.id,
+            source: item.source,
+            sourceLabel: item.sourceLabel,
             title: item.title,
             url: item.url,
-            sourceLabel: item.sourceLabel,
             priceRaw: item.priceRaw,
             priceCzk: item.priceCzk,
             imageUrl: item.imageUrl ?? null,
             description: item.description,
             note: notes[item.id] ?? "",
           },
-          allFavorites: nextFavItems,
         }),
-      }).catch(() => {
-        // Silent fallback if email credentials are not configured on Vercel
-      });
+      }).catch(() => {});
     }
+  };
+
+  const toggleFavorite = (item: Listing) => {
+    const alreadyFav = favorites.includes(item.id);
+    const resolvedEmail = (user?.email || activeEmail).trim().toLowerCase();
+
+    if (!alreadyFav && !resolvedEmail) {
+      setPendingFavItem(item);
+      setFavEmailInput("");
+      return;
+    }
+
+    commitFavoriteToggle(item, resolvedEmail);
   };
 
   const updateNote = (item: Listing, text: string) => {
@@ -1224,6 +1271,92 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
           onImportJson={importUserData}
           onActiveEmailChanged={(em) => setActiveEmail(em)}
         />
+      )}
+
+      {/* 1-Tap Email Picker Modal when adding a favorite */}
+      {pendingFavItem && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="fav-email-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPendingFavItem(null);
+          }}
+        >
+          <div className="modal-panel" style={{ maxWidth: 460 }}>
+            <div className="modal-header">
+              <h2 id="fav-email-modal-title">Uložit oblíbenou pro e-mail</h2>
+              <button
+                type="button"
+                className="btn btn-icon"
+                onClick={() => setPendingFavItem(null)}
+                aria-label="Zavřít"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <p style={{ marginTop: 0, fontSize: "0.85rem", color: "var(--ink-secondary)" }}>
+              Vyber nebo zadej svůj e-mail — oblíbená nabídka se k němu uloží, přijde ti potvrzení se všemi oblíbenými a hlídač tě upozorní, kdyby zmizela.
+            </p>
+
+            {knownEmails.length > 0 && (
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 14 }}>
+                {knownEmails.map((em) => (
+                  <button
+                    key={em}
+                    type="button"
+                    className="btn"
+                    onClick={() => {
+                      setActiveEmail(em);
+                      try {
+                        localStorage.setItem("a2338_radar_active_email_v1", em);
+                      } catch {}
+                      commitFavoriteToggle(pendingFavItem, em);
+                      setPendingFavItem(null);
+                    }}
+                  >
+                    <Mail size={14} />
+                    {em}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const clean = favEmailInput.trim().toLowerCase();
+                if (!clean || !clean.includes("@")) return;
+                setActiveEmail(clean);
+                try {
+                  localStorage.setItem("a2338_radar_active_email_v1", clean);
+                } catch {}
+                commitFavoriteToggle(pendingFavItem, clean);
+                setPendingFavItem(null);
+              }}
+            >
+              <div className="form-field">
+                <label htmlFor="fav-email-input">Nebo zadej jiný e-mail</label>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <input
+                    id="fav-email-input"
+                    type="email"
+                    required
+                    className="text-input"
+                    placeholder="tvuj@email.cz"
+                    value={favEmailInput}
+                    onChange={(e) => setFavEmailInput(e.target.value)}
+                  />
+                  <button type="submit" className="btn btn-primary">
+                    Uložit
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );

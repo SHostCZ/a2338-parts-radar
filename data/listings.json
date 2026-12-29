@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T17:47:31.930Z",
+  "updatedAt": "2026-12-29T19:58:27.361Z",
   "sources": [
     {
       "source": "bazos",
@@ -7,7 +7,7 @@
       "type": "bazar",
       "ok": true,
       "count": 8,
-      "durationMs": 1497,
+      "durationMs": 2791,
       "searchUrl": "https://pc.bazos.cz/?hledat=A2338&rubriky=pc&hlokalita=&humkreis=25&cenaod=&cenado=&Submit=Hledat&order="
     },
     {
@@ -16,7 +16,7 @@
       "type": "bazar",
       "ok": true,
       "count": 15,
-      "durationMs": 1354,
+      "durationMs": 2715,
       "searchUrl": "https://pc.bazos.sk/?hledat=A2338&rubriky=pc&hlokalita=&humkreis=25&cenaod=&cenado=&Submit=Hledat&order="
     },
     {
@@ -25,25 +25,27 @@
       "type": "bazar",
       "ok": true,
       "count": 7,
-      "durationMs": 936,
+      "durationMs": 1482,
       "searchUrl": "https://www.sbazar.cz/hledej/A2338"
     },
     {
       "source": "aukro",
       "label": "Aukro.cz",
       "type": "marketplace",
-      "ok": true,
-      "count": 6,
-      "durationMs": 1132,
+      "ok": false,
+      "count": 0,
+      "durationMs": 2544,
+      "error": "HTTP 403 Forbidden",
       "searchUrl": "https://aukro.cz/vysledky-vyhledavani?text=A2338"
     },
     {
       "source": "ebay_de",
       "label": "eBay.de",
       "type": "marketplace",
-      "ok": true,
-      "count": 1,
-      "durationMs": 750,
+      "ok": false,
+      "count": 0,
+      "durationMs": 1514,
+      "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.de/sch/i.html?_nkw=820-02773+OR+A2338+M2+logic+board&_sop=10"
     },
     {
@@ -52,7 +54,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 750,
+      "durationMs": 1559,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.co.uk/sch/i.html?_nkw=820-02773+OR+A2338+M2+logic+board&_sop=10"
     },
@@ -62,7 +64,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 858,
+      "durationMs": 1800,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.com/sch/i.html?_nkw=820-02773+A2338+M2+logic+board&_sop=10"
     },
@@ -71,8 +73,8 @@
       "label": "Kleinanzeigen.de",
       "type": "bazar",
       "ok": true,
-      "count": 8,
-      "durationMs": 1331,
+      "count": 0,
+      "durationMs": 2453,
       "searchUrl": "https://www.kleinanzeigen.de/s-a2338-m2/k0"
     },
     {
@@ -81,7 +83,7 @@
       "type": "eshop",
       "ok": false,
       "count": 0,
-      "durationMs": 1199,
+      "durationMs": 2573,
       "error": "HTTP 404 Not Found",
       "searchUrl": "https://appleparts.io/search?q=820-02773"
     },
@@ -91,7 +93,7 @@
       "type": "eshop",
       "ok": true,
       "count": 6,
-      "durationMs": 976,
+      "durationMs": 2352,
       "searchUrl": "https://www.ifixit.com/Search?doctype=product&query=A2338+M2"
     },
     {
@@ -100,7 +102,7 @@
       "type": "eshop",
       "ok": true,
       "count": 0,
-      "durationMs": 929,
+      "durationMs": 2174,
       "searchUrl": "https://www.replacebase.eu/catalogsearch/result/?q=A2338+M2"
     },
     {
@@ -109,7 +111,7 @@
       "type": "eshop",
       "ok": true,
       "count": 0,
-      "durationMs": 1130,
+      "durationMs": 2500,
       "searchUrl": "https://www.fixshop.cz/vyhledavani/?q=A2338"
     }
   ],
@@ -166,7 +168,7 @@
       "specs": {},
       "relevanceScore": 97,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "aukro",
@@ -276,7 +278,7 @@
       },
       "relevanceScore": 78,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos",
@@ -305,7 +307,36 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
+    },
+    {
+      "source": "bazos_sk",
+      "sourceLabel": "Bazoš.sk",
+      "sourceType": "bazar",
+      "externalId": "198932283",
+      "title": "Apple MacBook Pro M2 13,3\" 16GB 256GB Strieborná",
+      "description": "Predám macbook pro m2, uhlopriečka 13,3\", RAM 16GB, disk 256GB, odtieň Strieborná. US klávesnica. Vrátane napájacieho adaptéra a káble, krabicu už nemám. Batéria 100%, 16 cyklov, pôvodná, nemenená. Top stav, všetko plne funkčné. Jediné poškodenie je málo viditeľný pavučinový škrabanček na veku, d ...",
+      "url": "https://pc.bazos.sk/inzerat/198932283/apple-macbook-pro-m2-133-16gb-256gb-strieborna.php",
+      "imageUrl": "https://www.bazos.sk/img/1t/283/198932283.jpg",
+      "priceRaw": "780 €",
+      "priceCzk": 19656,
+      "currency": "EUR",
+      "location": "SK · Prešov080 01",
+      "postedAt": "29.12. 2026",
+      "id": "bazos_sk:198932283",
+      "chip": "M2",
+      "category": "working_macbook",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed"
+      ],
+      "specs": {
+        "ram": "16 GB",
+        "ssd": "256 GB"
+      },
+      "relevanceScore": 73,
+      "firstSeenAt": "2026-12-29T19:58:27.361Z",
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -334,7 +365,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -344,9 +375,9 @@
       "title": "Apple MacBook Pro 16gb ram, 256gb",
       "description": "Predám plne funkčný macbook pro m2, 16 GB RAM a 256 GB SSD. Kondícia batérie je 88 %. Na kryte sú drobné známky používania.",
       "url": "https://pc.bazos.sk/inzerat/198643518/apple-macbook-pro-16gb-ram-256gb.php",
-      "imageUrl": "https://www.bazos.sk/img/1t/518/198643518.jpg",
-      "priceRaw": "800 €",
-      "priceCzk": 20160,
+      "imageUrl": "https://www.bazos.sk/img/1t/518/198643518.jpg?t=1798573448",
+      "priceRaw": "750 €",
+      "priceCzk": 18900,
       "currency": "EUR",
       "location": "SK · Bánovce nad Bebravou957 01",
       "postedAt": "18.12. 2026",
@@ -363,7 +394,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -392,7 +423,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -421,7 +452,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -450,36 +481,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
-    },
-    {
-      "source": "bazos_sk",
-      "sourceLabel": "Bazoš.sk",
-      "sourceType": "bazar",
-      "externalId": "197020743",
-      "title": "Apple MacBook Pro 13” M2 – 8GB RAM / 256GB SSD",
-      "description": "**Apple macbook pro 13” m2 – 8GB RAM / 256GB SSD** Predám výkonný a kompaktný notebook **Apple macbook pro 13” s čipom m2**, ktorý ponúka skvelý výkon, výbornú výdrž batérie a prémiové hliníkové spracovanie. 🔥 **VÝKONNÝ APPLE m2** Notebook je ideálny na každodennú prácu, štúdium, kancelársk ...",
-      "url": "https://pc.bazos.sk/inzerat/197020743/apple-macbook-pro-13-m2-8gb-ram-256gb-ssd.php",
-      "imageUrl": "https://www.bazos.sk/img/1t/743/197020743.jpg",
-      "priceRaw": "799 €",
-      "priceCzk": 20135,
-      "currency": "EUR",
-      "location": "SK · Bratislava821 08",
-      "postedAt": "30.10. 2026",
-      "id": "bazos_sk:197020743",
-      "chip": "M2",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {
-        "ram": "8 GB",
-        "ssd": "256 GB"
-      },
-      "relevanceScore": 73,
-      "firstSeenAt": "2026-12-29T16:45:39.946Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "sbazar",
@@ -505,7 +507,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "sbazar",
@@ -531,7 +533,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "sbazar",
@@ -557,7 +559,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "sbazar",
@@ -585,7 +587,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "sbazar",
@@ -614,7 +616,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "aukro",
@@ -819,7 +821,7 @@
       "specs": {},
       "relevanceScore": 69,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos",
@@ -845,7 +847,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos",
@@ -872,7 +874,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -899,7 +901,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -923,7 +925,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "sbazar",
@@ -947,7 +949,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "sbazar",
@@ -974,7 +976,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "ifixit",
@@ -997,7 +999,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "aukro",
@@ -1075,7 +1077,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos",
@@ -1104,7 +1106,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -1133,7 +1135,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "ifixit",
@@ -1158,7 +1160,7 @@
       "specs": {},
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "kleinanzeigen",
@@ -1213,7 +1215,7 @@
       },
       "relevanceScore": 31,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos",
@@ -1239,7 +1241,7 @@
       },
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "ifixit",
@@ -1262,7 +1264,7 @@
       "specs": {},
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "ifixit",
@@ -1285,7 +1287,7 @@
       "specs": {},
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "aukro",
@@ -1337,7 +1339,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -1366,7 +1368,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -1395,7 +1397,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -1421,7 +1423,7 @@
       "specs": {},
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "bazos_sk",
@@ -1447,7 +1449,7 @@
       "specs": {},
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
       "source": "ifixit",
@@ -1472,7 +1474,7 @@
       "specs": {},
       "relevanceScore": 0,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     }
   ],
   "seenIds": [
@@ -1547,6 +1549,7 @@
     "kleinanzeigen:3589104388",
     "kleinanzeigen:3034827769",
     "kleinanzeigen:3609473591",
-    "kleinanzeigen:3583465400"
+    "kleinanzeigen:3583465400",
+    "bazos_sk:198932283"
   ]
 }

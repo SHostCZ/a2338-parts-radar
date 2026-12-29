@@ -102,11 +102,11 @@ async function processSupabaseNotifications(
   });
 
   const { data: prefsRows, error: prefsErr } = await supabase
-    .from("user_preferences")
+    .from("radar_preferences")
     .select("*");
 
   if (prefsErr) {
-    console.error("[monitor] Chyba při čtení user_preferences ze Supabase:", prefsErr.message);
+    console.error("[monitor] Chyba při čtení radar_preferences ze Supabase:", prefsErr.message);
     return false;
   }
 
@@ -141,12 +141,12 @@ async function processSupabaseNotifications(
 
   // 2. Check active saved favorites to detect disappeared / sold listings
   const { data: favRows, error: favErr } = await supabase
-    .from("user_favorites")
+    .from("radar_favorites")
     .select("*")
     .eq("is_active", true);
 
   if (favErr) {
-    console.error("[monitor] Chyba při čtení user_favorites ze Supabase:", favErr.message);
+    console.error("[monitor] Chyba při čtení radar_favorites ze Supabase:", favErr.message);
     return true;
   }
 
@@ -168,7 +168,7 @@ async function processSupabaseNotifications(
       // Still active – reset missing_count and refresh price/last_seen_at
       if (fav.missing_count > 0 || fav.price_raw !== liveItem.priceRaw) {
         await supabase
-          .from("user_favorites")
+          .from("radar_favorites")
           .update({
             missing_count: 0,
             last_seen_at: nowIso,
@@ -191,7 +191,7 @@ async function processSupabaseNotifications(
 
     if (explicitlyGone || nextMissingCount >= 2) {
       await supabase
-        .from("user_favorites")
+        .from("radar_favorites")
         .update({
           is_active: false,
           missing_count: nextMissingCount,
@@ -210,7 +210,7 @@ async function processSupabaseNotifications(
     } else {
       // First miss without explicit 404 – increment strike count and verify next hour
       await supabase
-        .from("user_favorites")
+        .from("radar_favorites")
         .update({ missing_count: nextMissingCount })
         .eq("user_id", fav.user_id)
         .eq("listing_id", fav.listing_id);

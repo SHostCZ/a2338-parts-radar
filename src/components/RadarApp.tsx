@@ -161,16 +161,16 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
 
     const [prefsRes, favsRes, hiddenRes] = await Promise.all([
       supabase
-        .from("user_preferences")
+        .from("radar_preferences")
         .select("*")
         .eq("user_id", signedInUser.id)
         .maybeSingle(),
       supabase
-        .from("user_favorites")
+        .from("radar_favorites")
         .select("*")
         .eq("user_id", signedInUser.id),
       supabase
-        .from("user_hidden_listings")
+        .from("radar_hidden_listings")
         .select("listing_id")
         .eq("user_id", signedInUser.id),
     ]);
@@ -187,7 +187,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
         notify_max_price_czk: null,
       };
       await supabase
-        .from("user_preferences")
+        .from("radar_preferences")
         .upsert(defaultPrefs, { onConflict: "user_id" });
       setPreferences(defaultPrefs);
     }
@@ -300,7 +300,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
           return copy;
         });
         void supabase
-          .from("user_favorites")
+          .from("radar_favorites")
           .delete()
           .eq("user_id", user.id)
           .eq("listing_id", item.id);
@@ -324,7 +324,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
         };
         setSavedFavRecords((prev) => ({ ...prev, [item.id]: rec }));
         void supabase
-          .from("user_favorites")
+          .from("radar_favorites")
           .upsert(rec, { onConflict: "user_id,listing_id" });
       }
     }
@@ -347,11 +347,11 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
         clearTimeout(noteTimersRef.current[item.id]);
       }
       noteTimersRef.current[item.id] = setTimeout(() => {
-        // Ensure listing is stored in user_favorites when saving a cloud note
+        // Ensure listing is stored in radar_favorites when saving a cloud note
         if (!favorites.includes(item.id) && text.trim()) {
           setFavorites((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]));
         }
-        void supabase.from("user_favorites").upsert(
+        void supabase.from("radar_favorites").upsert(
           {
             user_id: user.id,
             listing_id: item.id,
@@ -384,7 +384,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
     const supabase = getSupabaseBrowserClient();
     if (supabase && user) {
       void supabase
-        .from("user_hidden_listings")
+        .from("radar_hidden_listings")
         .upsert({ user_id: user.id, listing_id: id }, { onConflict: "user_id,listing_id" });
     }
   };
@@ -398,7 +398,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
 
     const supabase = getSupabaseBrowserClient();
     if (supabase && user) {
-      void supabase.from("user_hidden_listings").delete().eq("user_id", user.id);
+      void supabase.from("radar_hidden_listings").delete().eq("user_id", user.id);
     }
   };
 

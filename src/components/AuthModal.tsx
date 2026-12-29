@@ -111,7 +111,7 @@ export default function AuthModal({
 
     try {
       const { error: upsertErr } = await supabase
-        .from("user_preferences")
+        .from("radar_preferences")
         .upsert(payload, { onConflict: "user_id" });
       if (upsertErr) throw upsertErr;
       onPreferencesSaved(payload);

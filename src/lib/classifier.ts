@@ -153,6 +153,11 @@ export function isRelevantListing(raw: RawListing): boolean {
   const titleFolded = fold(raw.title);
   const combined = fold(`${raw.title} ${raw.description}`);
 
+  // Exclude "Wanted / Buying" ads (Suche / Gesuch / Koupím)
+  if (/^\s*(suche|gesuch|koupim|shanim|poptavam)\b/i.test(titleFolded)) {
+    return false;
+  }
+
   const explicitA2338 =
     combined.includes("a2338") ||
     /820[\s-]?(?:02773|02020)/.test(combined) ||

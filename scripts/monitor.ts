@@ -18,6 +18,7 @@ import type {
   ScanSnapshot,
   UserPreferences,
 } from "../src/lib/types";
+import { runBrowserScrapers } from "./browser-scrapers";
 
 const SNAPSHOT_PATH = path.join(process.cwd(), "data", "listings.json");
 const SUBSCRIBERS_PATH = path.join(process.cwd(), "data", "subscribers.json");
@@ -321,6 +322,40 @@ async function main() {
   const hadPreviousListings = Boolean(previous && previous.listings.length > 0);
 
   const snapshot = await runAllScrapers(previous);
+
+  // Run headless Chromium Playwright scrapers for Aukro.cz, Kleinanzeigen.de, and eBay.de when enabled
+  if (process.env.USE_BROWSER === "true") {
+    console.log("[monitor] Spouštím Playwright Chromium pro Aukro.cz, Kleinanzeigen.de a eBay.de...");
+    const prevFirstSeen = new Map<string, string>();
+    for (const prev of previous?.listings ?? []) {
+      prevFirstSeen.set(prev.id, prev.firstSeenAt);
+    }
+
+    const browserRes = await runBrowserScrapers(prevFirstSeen, snapshot.updatedAt);
+    const mergedListings = new Map(snapshot.listings.map((l) => [l.id, l]));
+    const mergedSeen = new Set(snapshot.seenIds);
+
+    for (const item of browserRes.listings) {
+      mergedListings.set(item.id, item);
+      mergedSeen.add(item.id);
+    }
+
+    for (const bStatus of browserRes.statuses) {
+      const idx = snapshot.sources.findIndex((s) => s.source === bStatus.source);
+      if (idx >= 0) {
+        if (bStatus.ok || !snapshot.sources[idx].ok) {
+          snapshot.sources[idx] = bStatus;
+        }
+      } else {
+        snapshot.sources.push(bStatus);
+      }
+    }
+
+    snapshot.listings = Array.from(mergedListings.values()).sort(
+      (a, b) => b.relevanceScore - a.relevanceScore
+    );
+    snapshot.seenIds = Array.from(mergedSeen).slice(-5000);
+  }
 
   console.log("[monitor] Stav zdrojů:");
   for (const src of snapshot.sources) {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T16:45:39.946Z",
+  "updatedAt": "2026-12-29T17:18:29.467Z",
   "sources": [
     {
       "source": "bazos",
@@ -7,7 +7,7 @@
       "type": "bazar",
       "ok": true,
       "count": 8,
-      "durationMs": 2314,
+      "durationMs": 2645,
       "searchUrl": "https://pc.bazos.cz/?hledat=A2338&rubriky=pc&hlokalita=&humkreis=25&cenaod=&cenado=&Submit=Hledat&order="
     },
     {
@@ -16,7 +16,7 @@
       "type": "bazar",
       "ok": true,
       "count": 15,
-      "durationMs": 2497,
+      "durationMs": 2573,
       "searchUrl": "https://pc.bazos.sk/?hledat=A2338&rubriky=pc&hlokalita=&humkreis=25&cenaod=&cenado=&Submit=Hledat&order="
     },
     {
@@ -25,7 +25,7 @@
       "type": "bazar",
       "ok": true,
       "count": 7,
-      "durationMs": 1418,
+      "durationMs": 1503,
       "searchUrl": "https://www.sbazar.cz/hledej/A2338"
     },
     {
@@ -34,7 +34,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 1009,
+      "durationMs": 1171,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://aukro.cz/vysledky-vyhledavani?text=A2338"
     },
@@ -44,7 +44,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 1172,
+      "durationMs": 1452,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.de/sch/i.html?_nkw=820-02773+OR+A2338+M2+logic+board&_sop=10"
     },
@@ -54,7 +54,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 1202,
+      "durationMs": 1673,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.co.uk/sch/i.html?_nkw=820-02773+OR+A2338+M2+logic+board&_sop=10"
     },
@@ -64,7 +64,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 1231,
+      "durationMs": 1751,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.com/sch/i.html?_nkw=820-02773+A2338+M2+logic+board&_sop=10"
     },
@@ -74,7 +74,7 @@
       "type": "bazar",
       "ok": true,
       "count": 0,
-      "durationMs": 2010,
+      "durationMs": 2545,
       "searchUrl": "https://www.kleinanzeigen.de/s-a2338-m2/k0"
     },
     {
@@ -83,7 +83,7 @@
       "type": "eshop",
       "ok": false,
       "count": 0,
-      "durationMs": 2282,
+      "durationMs": 2545,
       "error": "HTTP 404 Not Found",
       "searchUrl": "https://appleparts.io/search?q=820-02773"
     },
@@ -92,8 +92,8 @@
       "label": "iFixit EU",
       "type": "eshop",
       "ok": true,
-      "count": 26,
-      "durationMs": 1814,
+      "count": 6,
+      "durationMs": 2290,
       "searchUrl": "https://www.ifixit.com/Search?doctype=product&query=A2338+M2"
     },
     {
@@ -102,7 +102,7 @@
       "type": "eshop",
       "ok": true,
       "count": 0,
-      "durationMs": 2114,
+      "durationMs": 2146,
       "searchUrl": "https://www.replacebase.eu/catalogsearch/result/?q=A2338+M2"
     },
     {
@@ -111,7 +111,7 @@
       "type": "eshop",
       "ok": true,
       "count": 0,
-      "durationMs": 2038,
+      "durationMs": 2386,
       "searchUrl": "https://www.fixshop.cz/vyhledavani/?q=A2338"
     }
   ],
@@ -139,7 +139,7 @@
       "specs": {},
       "relevanceScore": 97,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -169,53 +169,7 @@
       },
       "relevanceScore": 78,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "Can+I+swap+a2289+with+a2338+motherboard",
-      "title": "Can I swap a2289 with a2338 motherboard?",
-      "description": "Originální náhradní díl iFixit",
-      "url": "https://www.ifixit.com/Answers/View/696673/Can+I+swap+a2289+with+a2338+motherboard",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/M4oM5u1XMSiMnInr.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:Can+I+swap+a2289+with+a2338+motherboard",
-      "chip": "A2338_UNKNOWN",
-      "category": "logic_board",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 77,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "Help+with+troubleshooting+the+right+power+issues+A2338+motherboard",
-      "title": "Help with troubleshooting the right power issues A2338 motherboard",
-      "description": "Originální náhradní díl iFixit",
-      "url": "https://www.ifixit.com/Answers/View/928495/Help+with+troubleshooting+the+right+power+issues+A2338+motherboard",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/GFGtRYnMIPX2PYiO.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:Help+with+troubleshooting+the+right+power+issues+A2338+motherboard",
-      "chip": "A2338_UNKNOWN",
-      "category": "logic_board",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 77,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos",
@@ -244,7 +198,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -273,7 +227,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -302,7 +256,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -331,7 +285,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -360,7 +314,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -389,7 +343,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -418,7 +372,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:45:39.946Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "sbazar",
@@ -444,7 +398,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "sbazar",
@@ -470,7 +424,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "sbazar",
@@ -496,7 +450,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "sbazar",
@@ -524,7 +478,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "sbazar",
@@ -553,32 +507,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "MacBook_Pro_13%22_Two_Thunderbolt_Ports_2022",
-      "title": "MacBook Pro 13\" Two Thunderbolt Ports M2 2022",
-      "description": "Repair guides and instructions for the Macbook Pro 13\" with 2nd generation Apple Silicon (M2 Chip) and 13.3\" Retina display. Model A2338. First released July 15, 2022 at WWDC 2022 alongside the Macbook Air M2.",
-      "url": "https://www.ifixit.com/Device/MacBook_Pro_13%22_Two_Thunderbolt_Ports_2022",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/rNYdKEqLAqYyuMpE.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:MacBook_Pro_13%22_Two_Thunderbolt_Ports_2022",
-      "chip": "M2",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {},
-      "relevanceScore": 73,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos",
@@ -606,7 +535,7 @@
       "specs": {},
       "relevanceScore": 69,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos",
@@ -632,7 +561,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos",
@@ -659,7 +588,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -686,7 +615,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -710,7 +639,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "sbazar",
@@ -734,7 +663,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "sbazar",
@@ -761,7 +690,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "ifixit",
@@ -784,145 +713,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "Are+displays+between+Mac+Air+(A2337)+and+Pro+(A2338)+INTERCHANGEABLE",
-      "title": "Are displays between Mac Air (A2337) and Pro (A2338) INTERCHANGEABLE?",
-      "description": "Originální náhradní díl iFixit",
-      "url": "https://www.ifixit.com/Answers/View/727719/Are+displays+between+Mac+Air+(A2337)+and+Pro+(A2338)+INTERCHANGEABLE",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/oBrhv2JCFwYiAddB.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:Are+displays+between+Mac+Air+(A2337)+and+Pro+(A2338)+INTERCHANGEABLE",
-      "chip": "A2338_UNKNOWN",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 53,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "MacBook+Pro+a2338+not+charging",
-      "title": "MacBook Pro a2338 not charging",
-      "description": "Originální náhradní díl iFixit",
-      "url": "https://www.ifixit.com/Answers/View/876265/MacBook+Pro+a2338+not+charging",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/oBrhv2JCFwYiAddB.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:MacBook+Pro+a2338+not+charging",
-      "chip": "A2338_UNKNOWN",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 53,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "156547",
-      "title": "MacBook Pro 13\" 2022 (M2) Thunderbolt Ports Replacement",
-      "description": "Use this guide to replace the Thunderbolt ports...",
-      "url": "https://www.ifixit.com/Guide/MacBook+Pro+13-Inch+2022+(M2)+Thunderbolt+Ports+Replacement/156547",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/RLbRgqwG3XVWMwNB.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:156547",
-      "chip": "A2338_UNKNOWN",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 53,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "156443",
-      "title": "MacBook Pro 13\" 2022 (M2) Antenna Bar Replacement",
-      "description": "Use this guide to replace the antenna bar in...",
-      "url": "https://www.ifixit.com/Guide/MacBook+Pro+13-Inch+2022+(M2)+Antenna+Bar+Replacement/156443",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/idY5ckGcUipAHAjm.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:156443",
-      "chip": "A2338_UNKNOWN",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 53,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "156548",
-      "title": "MacBook Pro 13\" 2022 (M2) Speakers Replacement",
-      "description": "Use this guide to remove the speakers in your...",
-      "url": "https://www.ifixit.com/Guide/MacBook+Pro+13-Inch+2022+(M2)+Speakers+Replacement/156548",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/EraPsnVFnlvAs1UL.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:156548",
-      "chip": "A2338_UNKNOWN",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 53,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "156540",
-      "title": "MacBook Pro 13\" 2022 (M2) Headphone Jack Replacement",
-      "description": "Use this guide to replace the headphone jack in...",
-      "url": "https://www.ifixit.com/Guide/MacBook+Pro+13-Inch+2022+(M2)+Headphone+Jack+Replacement/156540",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/O4ywMXSTbUq5HTTM.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:156540",
-      "chip": "A2338_UNKNOWN",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 53,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos",
@@ -951,7 +742,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos",
@@ -980,7 +771,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -1009,7 +800,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "ifixit",
@@ -1034,7 +825,7 @@
       "specs": {},
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -1062,7 +853,7 @@
       },
       "relevanceScore": 31,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos",
@@ -1088,7 +879,7 @@
       },
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "ifixit",
@@ -1111,7 +902,7 @@
       "specs": {},
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "ifixit",
@@ -1134,191 +925,7 @@
       "specs": {},
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "Are+A2251+and+A2338+screen+Compatible",
-      "title": "Are A2251 and A2338 screen Compatible?",
-      "description": "Originální náhradní díl iFixit",
-      "url": "https://www.ifixit.com/Answers/View/833050/Are+A2251+and+A2338+screen+Compatible",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/oBrhv2JCFwYiAddB.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:Are+A2251+and+A2338+screen+Compatible",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "Reuse+a+screen+from+A1932+Apple+MacBook+Air+in+A2338+Apple+MacBookPro",
-      "title": "Reuse a screen from A1932 Apple MacBook Air in A2338 Apple MacBookPro",
-      "description": "Originální náhradní díl iFixit",
-      "url": "https://www.ifixit.com/Answers/View/835182/Reuse+a+screen+from+A1932+Apple+MacBook+Air+in+A2338+Apple+MacBookPro",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/oBrhv2JCFwYiAddB.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:Reuse+a+screen+from+A1932+Apple+MacBook+Air+in+A2338+Apple+MacBookPro",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "A2338+MacBook+Pro+Trackpad-Keyboard-Battery+Failure.",
-      "title": "A2338 MacBook Pro Trackpad/Keyboard/Battery Failure.",
-      "description": "Originální náhradní díl iFixit",
-      "url": "https://www.ifixit.com/Answers/View/793408/A2338+MacBook+Pro+Trackpad-Keyboard-Battery+Failure.",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/oBrhv2JCFwYiAddB.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:A2338+MacBook+Pro+Trackpad-Keyboard-Battery+Failure.",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "156551",
-      "title": "MacBook Pro 13\" 2022 (M2) Battery Replacement",
-      "description": "Use this guide to remove the battery in your...",
-      "url": "https://www.ifixit.com/Guide/MacBook+Pro+13-Inch+2022+(M2)+Battery+Replacement/156551",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/RrQD1nPlyAgDA3rR.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:156551",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "156445",
-      "title": "MacBook Pro 13\" 2022 (M2) Display Assembly Replacement",
-      "description": "Use this guide to replace the display assembly...",
-      "url": "https://www.ifixit.com/Guide/MacBook+Pro+13-Inch+2022+(M2)+Display+Assembly+Replacement/156445",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/FVFWYG1VMBsuJrGE.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:156445",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "157929",
-      "title": "MacBook Pro 13\" 2022 (M2) Fan Replacement",
-      "description": "Use this guide to replace the fan in your...",
-      "url": "https://www.ifixit.com/Guide/MacBook+Pro+13-Inch+2022+(M2)+Fan+Replacement/157929",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/AsVDFCwlfXDUapEG.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:157929",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "161562",
-      "title": "MacBook Pro 13\" 2022 (M2) Trackpad Replacement",
-      "description": "Use this guide to replace the trackpad in your...",
-      "url": "https://www.ifixit.com/Guide/MacBook+Pro+13-Inch+2022+(M2)+Trackpad+Replacement/161562",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/JwV4IxpMJqoOE3CQ.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:161562",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "157922",
-      "title": "MacBook Pro 13\" 2022 (M2) Heatsink Replacement",
-      "description": "Use this guide to replace the heatsink in your...",
-      "url": "https://www.ifixit.com/Guide/MacBook+Pro+13-Inch+2022+(M2)+Heatsink+Replacement/157922",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/3RSLEh3Yobmp5ceZ.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:157922",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos",
@@ -1347,7 +954,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -1376,7 +983,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -1405,7 +1012,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -1431,7 +1038,7 @@
       "specs": {},
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "bazos_sk",
@@ -1457,32 +1064,7 @@
       "specs": {},
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "FlexGate+issue+on+MacBook+Pro+M1+2020+(A2338)",
-      "title": "FlexGate issue on MacBook Pro M1 2020 (A2338)?",
-      "description": "Originální náhradní díl iFixit",
-      "url": "https://www.ifixit.com/Answers/View/780923/FlexGate+issue+on+MacBook+Pro+M1+2020+(A2338)",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/oBrhv2JCFwYiAddB.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:FlexGate+issue+on+MacBook+Pro+M1+2020+(A2338)",
-      "chip": "M1",
-      "category": "working_macbook",
-      "warnings": [
-        "m1_mismatch"
-      ],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 18,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     },
     {
       "source": "ifixit",
@@ -1507,57 +1089,7 @@
       "specs": {},
       "relevanceScore": 0,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "What+battery+does+A2338+EMC3578+take",
-      "title": "What battery does A2338 EMC3578 take?",
-      "description": "Originální náhradní díl iFixit",
-      "url": "https://www.ifixit.com/Answers/View/767309/What+battery+does+A2338+EMC3578+take",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/oBrhv2JCFwYiAddB.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:What+battery+does+A2338+EMC3578+take",
-      "chip": "M1",
-      "category": "other_part",
-      "warnings": [
-        "m1_mismatch"
-      ],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 0,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "MacBook+Pro+M1+A2338+Intermittent+LCD+corruption,+not+backlight-cable",
-      "title": "MacBook Pro M1 A2338 Intermittent LCD corruption, not backlight/cable",
-      "description": "Originální náhradní díl iFixit",
-      "url": "https://www.ifixit.com/Answers/View/973512/MacBook+Pro+M1+A2338+Intermittent+LCD+corruption,+not+backlight-cable",
-      "imageUrl": "https://guide-images.cdn.ifixit.com/igi/oBrhv2JCFwYiAddB.standard",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:MacBook+Pro+M1+A2338+Intermittent+LCD+corruption,+not+backlight-cable",
-      "chip": "M1",
-      "category": "other_part",
-      "warnings": [
-        "m1_mismatch"
-      ],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 0,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T16:45:39.946Z"
+      "lastSeenAt": "2026-12-29T17:18:29.467Z"
     }
   ],
   "seenIds": [

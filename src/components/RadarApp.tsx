@@ -328,6 +328,48 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
           .upsert(rec, { onConflict: "user_id,listing_id" });
       }
     }
+
+    // Send "Added to favorites + full list" email when adding a new favorite
+    if (!alreadyFav) {
+      const currentPool = snapshot?.listings ?? [];
+      const nextFavItems = next
+        .map((id) => {
+          if (id === item.id) return item;
+          return currentPool.find((l) => l.id === id);
+        })
+        .filter((x): x is Listing => Boolean(x))
+        .map((l) => ({
+          title: l.title,
+          url: l.url,
+          sourceLabel: l.sourceLabel,
+          priceRaw: l.priceRaw,
+          priceCzk: l.priceCzk,
+          imageUrl: l.imageUrl ?? null,
+          description: l.description,
+          note: notes[l.id] ?? "",
+        }));
+
+      void fetch("/api/favorites/notify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          toEmail: user?.email ?? undefined,
+          addedItem: {
+            title: item.title,
+            url: item.url,
+            sourceLabel: item.sourceLabel,
+            priceRaw: item.priceRaw,
+            priceCzk: item.priceCzk,
+            imageUrl: item.imageUrl ?? null,
+            description: item.description,
+            note: notes[item.id] ?? "",
+          },
+          allFavorites: nextFavItems,
+        }),
+      }).catch(() => {
+        // Silent fallback if email credentials are not configured on Vercel
+      });
+    }
   };
 
   const updateNote = (item: Listing, text: string) => {

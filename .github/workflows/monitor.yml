@@ -5,6 +5,15 @@ on:
     # Běží každou hodinu v 15. minutu (UTC)
     - cron: "15 * * * *"
   workflow_dispatch:
+    inputs:
+      force_daily_digest:
+        description: "Odeslat hned i oba denní přehledy (oblíbené + všechny aktivní)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
@@ -38,18 +47,17 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_FROM: ${{ secrets.RESEND_FROM }}
           APP_URL: ${{ secrets.APP_URL }}
-          NOTIFY_MAX_PRICE_CZK: ${{ secrets.NOTIFY_MAX_PRICE_CZK }}
-          NOTIFY_INCLUDE_M1: ${{ secrets.NOTIFY_INCLUDE_M1 }}
+          FORCE_DAILY_DIGEST: ${{ github.event.inputs.force_daily_digest || 'false' }}
         run: npm run monitor
 
-      - name: Commit updated snapshot if changed
+      - name: Commit updated data if changed
         run: |
-          if git diff --quiet data/listings.json; then
-            echo "Žádné změny v data/listings.json."
+          if git diff --quiet data/listings.json data/subscribers.json; then
+            echo "Žádné změny v data/."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/listings.json
-            git commit -m "chore: aktualizace nabídek A2338 M2"
+            git add data/listings.json data/subscribers.json
+            git commit -m "chore: aktualizace nabídek a stavu hlídače A2338 M2"
             git push
           fi

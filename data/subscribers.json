@@ -1,0 +1,13 @@
+{
+  "emails": [
+    {
+      "email": "sima.jirousek@gmail.com",
+      "welcomed": false,
+      "notifyNew": true,
+      "notifyRemoved": true,
+      "notifyDaily": true,
+      "includeM1": false
+    }
+  ],
+  "lastDailyDigestDate": ""
+}

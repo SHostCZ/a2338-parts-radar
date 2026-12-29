@@ -2,8 +2,13 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import {
+  buildDailyActiveDigestHtml,
+  buildDailyFavoritesDigestHtml,
+  sendEmailTo,
   sendNewListingsEmail,
   sendRemovedFavoritesEmail,
+  sendRemovedListingsEmail,
+  sendWelcomeEmail,
 } from "../src/lib/email";
 import { runAllScrapers } from "../src/lib/scrapers";
 import { DEFAULT_HEADERS } from "../src/lib/scrapers/http";
@@ -15,6 +20,22 @@ import type {
 } from "../src/lib/types";
 
 const SNAPSHOT_PATH = path.join(process.cwd(), "data", "listings.json");
+const SUBSCRIBERS_PATH = path.join(process.cwd(), "data", "subscribers.json");
+
+interface SubscriberEntry {
+  email: string;
+  welcomed: boolean;
+  notifyNew: boolean;
+  notifyRemoved: boolean;
+  notifyDaily: boolean;
+  includeM1?: boolean;
+  maxPriceCzk?: number | null;
+}
+
+interface SubscribersFile {
+  emails: SubscriberEntry[];
+  lastDailyDigestDate: string;
+}
 
 async function loadPreviousSnapshot(): Promise<ScanSnapshot | null> {
   try {
@@ -23,6 +44,49 @@ async function loadPreviousSnapshot(): Promise<ScanSnapshot | null> {
   } catch {
     return null;
   }
+}
+
+async function loadSubscribers(): Promise<SubscribersFile> {
+  try {
+    const raw = await readFile(SUBSCRIBERS_PATH, "utf-8");
+    const parsed = JSON.parse(raw) as SubscribersFile;
+    if (Array.isArray(parsed.emails)) return parsed;
+  } catch {
+    // fallback below
+  }
+
+  const fallbackEmail = process.env.NOTIFY_EMAIL_TO?.trim();
+  return {
+    emails: fallbackEmail
+      ? [
+          {
+            email: fallbackEmail,
+            welcomed: false,
+            notifyNew: true,
+            notifyRemoved: true,
+            notifyDaily: true,
+            includeM1: false,
+          },
+        ]
+      : [],
+    lastDailyDigestDate: "",
+  };
+}
+
+function getPragueDateAndHour(): { dateStr: string; hour: number } {
+  const now = new Date();
+  const dateStr = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Prague",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  const hourStr = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Prague",
+    hour: "2-digit",
+    hour12: false,
+  }).format(now);
+  return { dateStr, hour: Number(hourStr) };
 }
 
 function matchesNotificationCriteria(
@@ -40,15 +104,7 @@ function matchesNotificationCriteria(
     return false;
   }
 
-  if (
-    item.category === "logic_board" ||
-    item.category === "broken_macbook" ||
-    item.category === "donor_parts"
-  ) {
-    return true;
-  }
-
-  return item.chip === "M2" && item.relevanceScore >= 60;
+  return true;
 }
 
 function listingsFingerprint(listings: Listing[]): string {
@@ -58,9 +114,6 @@ function listingsFingerprint(listings: Listing[]): string {
     .join("\n");
 }
 
-/**
- * Verifies whether a favorite URL has explicitly disappeared (HTTP 404/410 or deleted-ad notice).
- */
 async function isUrlExplicitlyGone(url: string): Promise<boolean> {
   try {
     const res = await fetch(url, {
@@ -86,73 +139,59 @@ async function isUrlExplicitlyGone(url: string): Promise<boolean> {
   }
 }
 
-async function processSupabaseNotifications(
-  snapshot: ScanSnapshot,
-  newlyDiscovered: Listing[]
-): Promise<boolean> {
+async function loadSupabaseFavoritesByEmail(): Promise<
+  Map<string, SavedFavoriteRecord[]>
+> {
+  const map = new Map<string, SavedFavoriteRecord[]>();
   const supabaseUrl = process.env.SUPABASE_URL?.trim();
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-
-  if (!supabaseUrl || !serviceKey) {
-    return false;
-  }
+  if (!supabaseUrl || !serviceKey) return map;
 
   const supabase = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false },
   });
 
-  const { data: prefsRows, error: prefsErr } = await supabase
-    .from("radar_preferences")
-    .select("*");
+  const [prefsRes, favsRes] = await Promise.all([
+    supabase.from("radar_preferences").select("*"),
+    supabase.from("radar_favorites").select("*"),
+  ]);
 
-  if (prefsErr) {
-    console.error("[monitor] Chyba při čtení radar_preferences ze Supabase:", prefsErr.message);
-    return false;
+  if (prefsRes.error || favsRes.error) return map;
+
+  const emailByUser = new Map<string, string>();
+  for (const p of (prefsRes.data ?? []) as UserPreferences[]) {
+    if (p.email) emailByUser.set(p.user_id, p.email.toLowerCase());
   }
 
-  const users = (prefsRows ?? []) as UserPreferences[];
-  console.log(`[monitor] Supabase připojen – nalezeno ${users.length} registrovaných uživatelů.`);
-
-  // 1. Send new-listings email to each subscribed user according to their personal settings
-  if (newlyDiscovered.length > 0) {
-    for (const user of users) {
-      if (!user.notify_new_listings || !user.email) continue;
-      const matching = newlyDiscovered
-        .filter((item) =>
-          matchesNotificationCriteria(item, {
-            includeM1: user.notify_include_m1,
-            maxPriceCzk: user.notify_max_price_czk,
-          })
-        )
-        .slice(0, 25);
-
-      if (matching.length === 0) continue;
-
-      try {
-        const res = await sendNewListingsEmail(matching, user.email);
-        console.log(
-          `[monitor] Nové nabídky -> ${user.email}: ${res.sent ? `odesláno (${matching.length} ks)` : res.reason}`
-        );
-      } catch (err) {
-        console.error(`[monitor] Chyba při odesílání nových nabídek pro ${user.email}:`, err);
-      }
-    }
+  for (const fav of (favsRes.data ?? []) as SavedFavoriteRecord[]) {
+    const email = emailByUser.get(fav.user_id);
+    if (!email) continue;
+    const arr = map.get(email) ?? [];
+    arr.push(fav);
+    map.set(email, arr);
   }
 
-  // 2. Check active saved favorites to detect disappeared / sold listings
-  const { data: favRows, error: favErr } = await supabase
-    .from("radar_favorites")
-    .select("*")
-    .eq("is_active", true);
+  return map;
+}
 
-  if (favErr) {
-    console.error("[monitor] Chyba při čtení radar_favorites ze Supabase:", favErr.message);
-    return true;
-  }
+async function processSupabaseFavoriteRemovals(snapshot: ScanSnapshot) {
+  const supabaseUrl = process.env.SUPABASE_URL?.trim();
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!supabaseUrl || !serviceKey) return;
 
-  const activeFavs = (favRows ?? []) as SavedFavoriteRecord[];
-  if (activeFavs.length === 0) return true;
+  const supabase = createClient(supabaseUrl, serviceKey, {
+    auth: { persistSession: false },
+  });
 
+  const [prefsRes, favsRes] = await Promise.all([
+    supabase.from("radar_preferences").select("*"),
+    supabase.from("radar_favorites").select("*").eq("is_active", true),
+  ]);
+
+  if (prefsRes.error || favsRes.error) return;
+
+  const users = (prefsRes.data ?? []) as UserPreferences[];
+  const activeFavs = (favsRes.data ?? []) as SavedFavoriteRecord[];
   const activeListingMap = new Map(snapshot.listings.map((l) => [l.id, l]));
   const healthySources = new Set(
     snapshot.sources.filter((s) => s.ok).map((s) => s.source)
@@ -163,9 +202,7 @@ async function processSupabaseNotifications(
 
   for (const fav of activeFavs) {
     const liveItem = activeListingMap.get(fav.listing_id);
-
     if (liveItem) {
-      // Still active – reset missing_count and refresh price/last_seen_at
       if (fav.missing_count > 0 || fav.price_raw !== liveItem.priceRaw) {
         await supabase
           .from("radar_favorites")
@@ -181,10 +218,7 @@ async function processSupabaseNotifications(
       continue;
     }
 
-    // Listing was not in the active scrape – only check removal if its source succeeded
-    if (!healthySources.has(fav.source as Listing["source"])) {
-      continue;
-    }
+    if (!healthySources.has(fav.source as Listing["source"])) continue;
 
     const explicitlyGone = await isUrlExplicitlyGone(fav.url);
     const nextMissingCount = fav.missing_count + 1;
@@ -208,7 +242,6 @@ async function processSupabaseNotifications(
         removedByUser.set(fav.user_id, list);
       }
     } else {
-      // First miss without explicit 404 – increment strike count and verify next hour
       await supabase
         .from("radar_favorites")
         .update({ missing_count: nextMissingCount })
@@ -223,68 +256,229 @@ async function processSupabaseNotifications(
     try {
       const res = await sendRemovedFavoritesEmail(removedList, userPref.email);
       console.log(
-        `[monitor] Zmizelé oblíbené -> ${userPref.email}: ${res.sent ? `odesláno (${removedList.length} ks)` : res.reason}`
+        `[monitor] Zmizelé oblíbené (Supabase) -> ${userPref.email}: ${
+          res.sent ? `odesláno (${removedList.length} ks)` : res.reason
+        }`
       );
     } catch (err) {
-      console.error(`[monitor] Chyba při odesílání zmizelých oblíbených pro ${userPref.email}:`, err);
+      console.error(`[monitor] Chyba při odesílání zmizelých oblíbených:`, err);
     }
   }
-
-  return true;
 }
 
 async function main() {
   console.log('[monitor] Spouštím sken nabídek MacBook Pro 13" M2 A2338...');
   const previous = await loadPreviousSnapshot();
+  const subscribers = await loadSubscribers();
   const prevSeen = new Set<string>(previous?.seenIds ?? []);
+  const hadPreviousListings = Boolean(previous && previous.listings.length > 0);
 
   const snapshot = await runAllScrapers(previous);
 
   console.log("[monitor] Stav zdrojů:");
   for (const src of snapshot.sources) {
     console.log(
-      `  - ${src.label}: ${src.ok ? `OK (${src.count} nabídek, ${src.durationMs} ms)` : `CHYBA (${src.error})`}`
+      `  - ${src.label}: ${
+        src.ok
+          ? `OK (${src.count} nabídek, ${src.durationMs} ms)`
+          : `CHYBA (${src.error})`
+      }`
     );
   }
-  console.log(`[monitor] Celkem relevantních unikátních nabídek: ${snapshot.listings.length}`);
-
-  const newlyDiscovered = snapshot.listings.filter((item) => !prevSeen.has(item.id));
-  console.log(`[monitor] Nově objevené nabídky celkem: ${newlyDiscovered.length}`);
-
-  const handledBySupabase = await processSupabaseNotifications(
-    snapshot,
-    newlyDiscovered
+  console.log(
+    `[monitor] Celkem relevantních unikátních nabídek: ${snapshot.listings.length}`
   );
 
-  // Fallback to single NOTIFY_EMAIL_TO env var when Supabase is not configured
-  if (!handledBySupabase) {
-    const includeM1 = process.env.NOTIFY_INCLUDE_M1 === "true";
-    const maxPriceEnv = process.env.NOTIFY_MAX_PRICE_CZK
-      ? Number(process.env.NOTIFY_MAX_PRICE_CZK)
-      : null;
+  // Merge any extra NOTIFY_EMAIL_TO env var into subscribers list if not already present
+  const envEmail = process.env.NOTIFY_EMAIL_TO?.trim();
+  if (
+    envEmail &&
+    !subscribers.emails.some(
+      (s) => s.email.toLowerCase() === envEmail.toLowerCase()
+    )
+  ) {
+    subscribers.emails.push({
+      email: envEmail,
+      welcomed: false,
+      notifyNew: true,
+      notifyRemoved: true,
+      notifyDaily: true,
+      includeM1: false,
+    });
+  }
 
-    const toSend = newlyDiscovered
-      .filter((item) =>
-        matchesNotificationCriteria(item, {
-          includeM1,
-          maxPriceCzk: maxPriceEnv && Number.isFinite(maxPriceEnv) ? maxPriceEnv : null,
-        })
-      )
-      .slice(0, 25);
+  let subscribersDirty = false;
 
-    if (toSend.length > 0) {
+  // 1. Send Welcome Email to any newly added email address (welcomed === false)
+  for (const sub of subscribers.emails) {
+    if (!sub.welcomed) {
       try {
-        const result = await sendNewListingsEmail(toSend);
-        console.log(
-          `[monitor] E-mail (fallback): ${result.sent ? `odesláno (${result.provider}, ${toSend.length} ks)` : result.reason}`
-        );
+        const res = await sendWelcomeEmail(sub.email);
+        if (res.sent) {
+          sub.welcomed = true;
+          subscribersDirty = true;
+          console.log(`[monitor] Uvítací e-mail odeslán na ${sub.email} (${res.provider}).`);
+        } else {
+          console.log(`[monitor] Uvítací e-mail pro ${sub.email} přeskočen: ${res.reason}`);
+        }
       } catch (err) {
-        console.error("[monitor] Chyba při odesílání e-mailu:", err);
-        process.exitCode = 1;
+        console.error(`[monitor] Chyba při odesílání uvítacího e-mailu na ${sub.email}:`, err);
       }
     }
   }
 
+  // 2. Detect NEW listings and send immediate alert
+  const newlyDiscovered = snapshot.listings.filter((item) => !prevSeen.has(item.id));
+  console.log(`[monitor] Nově objevené nabídky: ${newlyDiscovered.length}`);
+
+  if (newlyDiscovered.length > 0 && hadPreviousListings) {
+    for (const sub of subscribers.emails) {
+      if (!sub.notifyNew) continue;
+      const matching = newlyDiscovered
+        .filter((item) =>
+          matchesNotificationCriteria(item, {
+            includeM1: Boolean(sub.includeM1),
+            maxPriceCzk: sub.maxPriceCzk ?? null,
+          })
+        )
+        .slice(0, 30);
+
+      if (matching.length === 0) continue;
+      try {
+        const res = await sendNewListingsEmail(matching, sub.email);
+        console.log(
+          `[monitor] Nové nabídky -> ${sub.email}: ${
+            res.sent ? `odesláno (${matching.length} ks)` : res.reason
+          }`
+        );
+      } catch (err) {
+        console.error(`[monitor] Chyba při odesílání nových nabídek na ${sub.email}:`, err);
+      }
+    }
+  }
+
+  // 3. Detect DISAPPEARED listings (only for sources that succeeded right now!)
+  const currentIds = new Set(snapshot.listings.map((l) => l.id));
+  const healthySources = new Set(
+    snapshot.sources.filter((s) => s.ok).map((s) => s.source)
+  );
+  const disappearedListings = (previous?.listings ?? []).filter(
+    (old) => !currentIds.has(old.id) && healthySources.has(old.source)
+  );
+
+  console.log(`[monitor] Zmizelé nabídky z funkčních zdrojů: ${disappearedListings.length}`);
+
+  if (disappearedListings.length > 0) {
+    for (const sub of subscribers.emails) {
+      if (!sub.notifyRemoved) continue;
+      const matchingRemoved = disappearedListings
+        .filter((item) =>
+          matchesNotificationCriteria(item, {
+            includeM1: Boolean(sub.includeM1),
+            maxPriceCzk: sub.maxPriceCzk ?? null,
+          })
+        )
+        .slice(0, 20);
+
+      if (matchingRemoved.length === 0) continue;
+      try {
+        const res = await sendRemovedListingsEmail(matchingRemoved, sub.email);
+        console.log(
+          `[monitor] Zmizelé nabídky -> ${sub.email}: ${
+            res.sent ? `odesláno (${matchingRemoved.length} ks)` : res.reason
+          }`
+        );
+      } catch (err) {
+        console.error(`[monitor] Chyba při odesílání zmizelých nabídek na ${sub.email}:`, err);
+      }
+    }
+  }
+
+  // Also check Supabase saved favorites removals if Supabase is configured
+  await processSupabaseFavoriteRemovals(snapshot);
+
+  // 4. Daily Digest (1× per day, at/after 08:00 Prague time OR when FORCE_DAILY_DIGEST=true)
+  // Sends TWO separate emails: (1) all favorites, (2) all active listings
+  const { dateStr: todayPrague, hour: pragueHour } = getPragueDateAndHour();
+  const forceDaily = process.env.FORCE_DAILY_DIGEST === "true";
+  const shouldSendDaily =
+    forceDaily ||
+    (subscribers.lastDailyDigestDate !== todayPrague && pragueHour >= 8);
+
+  if (shouldSendDaily && subscribers.emails.length > 0) {
+    const supabaseFavsByEmail = await loadSupabaseFavoritesByEmail();
+    const appUrl = process.env.APP_URL?.trim();
+    let anyDailySent = false;
+
+    for (const sub of subscribers.emails) {
+      if (!sub.notifyDaily) continue;
+
+      const userFavs = (
+        supabaseFavsByEmail.get(sub.email.toLowerCase()) ?? []
+      ).map((f) => ({
+        title: f.title,
+        url: f.url,
+        sourceLabel: f.source_label,
+        priceRaw: f.price_raw,
+        priceCzk: f.price_czk,
+        imageUrl: f.image_url,
+        note: f.note,
+        isActive: f.is_active,
+      }));
+
+      const activeForUser = snapshot.listings.filter((item) =>
+        matchesNotificationCriteria(item, {
+          includeM1: Boolean(sub.includeM1),
+          maxPriceCzk: sub.maxPriceCzk ?? null,
+        })
+      );
+
+      try {
+        // Email #1: All favorite listings
+        const favRes = await sendEmailTo({
+          to: sub.email,
+          subject: `[A2338 M2 Radar] Denní přehled (1/2) – Tvoje oblíbené nabídky (${userFavs.length})`,
+          html: buildDailyFavoritesDigestHtml(userFavs, appUrl),
+        });
+
+        // Email #2: All active listings
+        const activeRes = await sendEmailTo({
+          to: sub.email,
+          subject: `[A2338 M2 Radar] Denní přehled (2/2) – Všechny aktivní nabídky (${activeForUser.length})`,
+          html: buildDailyActiveDigestHtml(activeForUser, appUrl),
+        });
+
+        if (favRes.sent || activeRes.sent) {
+          anyDailySent = true;
+          console.log(
+            `[monitor] Denní přehled (2 e-maily) odeslán na ${sub.email} (oblíbené: ${userFavs.length}, aktivní: ${activeForUser.length}).`
+          );
+        } else {
+          console.log(`[monitor] Denní přehled pro ${sub.email} přeskočen: ${favRes.reason}`);
+        }
+      } catch (err) {
+        console.error(`[monitor] Chyba při odesílání denního přehledu na ${sub.email}:`, err);
+      }
+    }
+
+    if (anyDailySent) {
+      subscribers.lastDailyDigestDate = todayPrague;
+      subscribersDirty = true;
+    }
+  }
+
+  // Persist updated subscribers state (welcomed flags & lastDailyDigestDate)
+  if (subscribersDirty) {
+    await mkdir(path.dirname(SUBSCRIBERS_PATH), { recursive: true });
+    await writeFile(
+      SUBSCRIBERS_PATH,
+      JSON.stringify(subscribers, null, 2) + "\n",
+      "utf-8"
+    );
+    console.log(`[monitor] Uložen aktualizovaný stav odběratelů do ${SUBSCRIBERS_PATH}`);
+  }
+
+  // Persist updated listings snapshot if changed
   const prevFp = previous ? listingsFingerprint(previous.listings) : "";
   const nextFp = listingsFingerprint(snapshot.listings);
   if (prevFp !== nextFp || !previous?.updatedAt) {

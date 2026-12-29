@@ -1,7 +1,13 @@
 import type { RawListing } from "../types";
 import { cleanWhitespace, fetchJson } from "./http";
 
-const SBAZAR_QUERIES = ["A2338", "MacBook Pro M2 13", "820-02773"];
+const SBAZAR_QUERIES = [
+  "A2338",
+  "MacBook Pro M2",
+  "MacBook Pro 13 2022",
+  "MacBook Pro 13 dily",
+  "820-02773",
+];
 
 export const SBAZAR_SEARCH_URL = "https://www.sbazar.cz/hledej/A2338";
 

@@ -12,17 +12,25 @@ import { BAZOS_SEARCH_URL, scrapeBazos } from "./bazos";
 import {
   EBAY_COM_SEARCH_URL,
   EBAY_DE_SEARCH_URL,
+  EBAY_UK_SEARCH_URL,
   scrapeEbayCom,
   scrapeEbayDe,
+  scrapeEbayUk,
 } from "./ebay";
 import {
+  APPLEPARTS_SEARCH_URL,
   FIXSHOP_SEARCH_URL,
   IFIXIT_SEARCH_URL,
   REPLACEBASE_SEARCH_URL,
+  scrapeAppleParts,
   scrapeFixShop,
   scrapeIfixit,
   scrapeReplaceBase,
 } from "./eshops";
+import {
+  KLEINANZEIGEN_SEARCH_URL,
+  scrapeKleinanzeigen,
+} from "./kleinanzeigen";
 import { SBAZAR_SEARCH_URL, scrapeSbazar } from "./sbazar";
 
 interface ScraperDefinition {
@@ -63,11 +71,32 @@ const SCRAPERS: ScraperDefinition[] = [
     run: scrapeEbayDe,
   },
   {
+    source: "ebay_uk",
+    label: "eBay.co.uk",
+    type: "marketplace",
+    searchUrl: EBAY_UK_SEARCH_URL,
+    run: scrapeEbayUk,
+  },
+  {
     source: "ebay_com",
     label: "eBay.com",
     type: "marketplace",
     searchUrl: EBAY_COM_SEARCH_URL,
     run: scrapeEbayCom,
+  },
+  {
+    source: "kleinanzeigen",
+    label: "Kleinanzeigen.de",
+    type: "bazar",
+    searchUrl: KLEINANZEIGEN_SEARCH_URL,
+    run: scrapeKleinanzeigen,
+  },
+  {
+    source: "appleparts",
+    label: "AppleParts.io",
+    type: "eshop",
+    searchUrl: APPLEPARTS_SEARCH_URL,
+    run: scrapeAppleParts,
   },
   {
     source: "ifixit",
@@ -162,6 +191,6 @@ export async function runAllScrapers(
     updatedAt: nowIso,
     sources: results.map((r) => r.status),
     listings,
-    seenIds: Array.from(seenSet).slice(-4000),
+    seenIds: Array.from(seenSet).slice(-5000),
   };
 }

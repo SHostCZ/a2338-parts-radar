@@ -1,11 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import {
   AlertTriangle,
   Bell,
   Check,
   CheckCircle2,
+  Cloud,
   Cpu,
   Download,
   ExternalLink,
@@ -16,15 +18,20 @@ import {
   Search,
   StickyNote,
   Upload,
+  User as UserIcon,
   X,
 } from "lucide-react";
+import AuthModal from "@/components/AuthModal";
 import { EXTERNAL_PORTALS } from "@/lib/portals";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type {
   Listing,
   ListingCategory,
   PositiveFlag,
+  SavedFavoriteRecord,
   ScanSnapshot,
   SourceId,
+  UserPreferences,
   WarningFlag,
 } from "@/lib/types";
 
@@ -89,6 +96,12 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
   const [isScanning, setIsScanning] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
 
+  // Supabase Auth & cloud sync state
+  const [user, setUser] = useState<User | null>(null);
+  const [preferences, setPreferences] = useState<UserPreferences | null>(null);
+  const [savedFavRecords, setSavedFavRecords] = useState<Record<string, SavedFavoriteRecord>>({});
+  const [showAuthModal, setShowAuthModal] = useState(false);
+
   // Filters
   const [activeTab, setActiveTab] = useState<CategoryTab>("all");
   const [selectedSource, setSelectedSource] = useState<SourceId | "all">("all");
@@ -99,7 +112,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
   const [hideLocked, setHideLocked] = useState(false);
   const [onlyNew, setOnlyNew] = useState(false);
 
-  // Persisted client state
+  // Client state (synced with Supabase when signed in, or localStorage when signed out)
   const [favorites, setFavorites] = useState<string[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [hiddenIds, setHiddenIds] = useState<string[]>([]);
@@ -112,8 +125,9 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
   const [showHiddenBanner, setShowHiddenBanner] = useState(false);
   const didAutoScanRef = useRef(false);
   const importInputRef = useRef<HTMLInputElement | null>(null);
+  const noteTimersRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
-  // Load persisted client preferences after mount (keeps SSR hydration clean)
+  // Load localStorage state after mount (keeps SSR hydration clean)
   useEffect(() => {
     let cancelled = false;
     queueMicrotask(() => {
@@ -139,6 +153,95 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
       cancelled = true;
     };
   }, []);
+
+  // Load user cloud data from Supabase
+  const loadCloudData = useCallback(async (signedInUser: User) => {
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return;
+
+    const [prefsRes, favsRes, hiddenRes] = await Promise.all([
+      supabase
+        .from("user_preferences")
+        .select("*")
+        .eq("user_id", signedInUser.id)
+        .maybeSingle(),
+      supabase
+        .from("user_favorites")
+        .select("*")
+        .eq("user_id", signedInUser.id),
+      supabase
+        .from("user_hidden_listings")
+        .select("listing_id")
+        .eq("user_id", signedInUser.id),
+    ]);
+
+    if (prefsRes.data) {
+      setPreferences(prefsRes.data as UserPreferences);
+    } else if (signedInUser.email) {
+      const defaultPrefs: UserPreferences = {
+        user_id: signedInUser.id,
+        email: signedInUser.email,
+        notify_new_listings: true,
+        notify_removed_favorites: true,
+        notify_include_m1: false,
+        notify_max_price_czk: null,
+      };
+      await supabase
+        .from("user_preferences")
+        .upsert(defaultPrefs, { onConflict: "user_id" });
+      setPreferences(defaultPrefs);
+    }
+
+    if (favsRes.data) {
+      const records = favsRes.data as SavedFavoriteRecord[];
+      const recordMap: Record<string, SavedFavoriteRecord> = {};
+      const favIds: string[] = [];
+      const cloudNotes: Record<string, string> = {};
+
+      for (const rec of records) {
+        recordMap[rec.listing_id] = rec;
+        favIds.push(rec.listing_id);
+        if (rec.note) cloudNotes[rec.listing_id] = rec.note;
+      }
+
+      setSavedFavRecords(recordMap);
+      setFavorites(favIds);
+      setNotes((prev) => ({ ...prev, ...cloudNotes }));
+    }
+
+    if (hiddenRes.data) {
+      setHiddenIds(
+        (hiddenRes.data as Array<{ listing_id: string }>).map((r) => r.listing_id)
+      );
+    }
+  }, []);
+
+  // Subscribe to Supabase Auth session
+  useEffect(() => {
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return;
+
+    void supabase.auth.getSession().then(({ data }) => {
+      const activeUser = data.session?.user ?? null;
+      setUser(activeUser);
+      if (activeUser) void loadCloudData(activeUser);
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      const activeUser = session?.user ?? null;
+      setUser(activeUser);
+      if (activeUser) {
+        void loadCloudData(activeUser);
+      } else {
+        setPreferences(null);
+        setSavedFavRecords({});
+      }
+    });
+
+    return () => {
+      listener.subscription.unsubscribe();
+    };
+  }, [loadCloudData]);
 
   const triggerLiveScan = useCallback(async () => {
     setIsScanning(true);
@@ -177,26 +280,96 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
     }
   }, [initialSnapshot, triggerLiveScan]);
 
-  const toggleFavorite = (id: string) => {
-    setFavorites((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      try {
-        localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(next));
-      } catch {}
-      return next;
-    });
+  const toggleFavorite = (item: Listing) => {
+    const alreadyFav = favorites.includes(item.id);
+    const next = alreadyFav
+      ? favorites.filter((x) => x !== item.id)
+      : [...favorites, item.id];
+
+    setFavorites(next);
+    try {
+      localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(next));
+    } catch {}
+
+    const supabase = getSupabaseBrowserClient();
+    if (supabase && user) {
+      if (alreadyFav) {
+        setSavedFavRecords((prev) => {
+          const copy = { ...prev };
+          delete copy[item.id];
+          return copy;
+        });
+        void supabase
+          .from("user_favorites")
+          .delete()
+          .eq("user_id", user.id)
+          .eq("listing_id", item.id);
+      } else {
+        const rec: SavedFavoriteRecord = {
+          user_id: user.id,
+          listing_id: item.id,
+          source: item.source,
+          source_label: item.sourceLabel,
+          title: item.title,
+          url: item.url,
+          price_raw: item.priceRaw,
+          price_czk: item.priceCzk,
+          image_url: item.imageUrl ?? null,
+          note: notes[item.id] ?? "",
+          is_active: true,
+          missing_count: 0,
+          last_seen_at: new Date().toISOString(),
+          removed_at: null,
+          removed_notified_at: null,
+        };
+        setSavedFavRecords((prev) => ({ ...prev, [item.id]: rec }));
+        void supabase
+          .from("user_favorites")
+          .upsert(rec, { onConflict: "user_id,listing_id" });
+      }
+    }
   };
 
-  const updateNote = (id: string, text: string) => {
+  const updateNote = (item: Listing, text: string) => {
     setNotes((prev) => {
       const next = { ...prev };
-      if (text.trim()) next[id] = text;
-      else delete next[id];
+      if (text.trim()) next[item.id] = text;
+      else delete next[item.id];
       try {
         localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(next));
       } catch {}
       return next;
     });
+
+    const supabase = getSupabaseBrowserClient();
+    if (supabase && user) {
+      if (noteTimersRef.current[item.id]) {
+        clearTimeout(noteTimersRef.current[item.id]);
+      }
+      noteTimersRef.current[item.id] = setTimeout(() => {
+        // Ensure listing is stored in user_favorites when saving a cloud note
+        if (!favorites.includes(item.id) && text.trim()) {
+          setFavorites((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]));
+        }
+        void supabase.from("user_favorites").upsert(
+          {
+            user_id: user.id,
+            listing_id: item.id,
+            source: item.source,
+            source_label: item.sourceLabel,
+            title: item.title,
+            url: item.url,
+            price_raw: item.priceRaw,
+            price_czk: item.priceCzk,
+            image_url: item.imageUrl ?? null,
+            note: text,
+            is_active: savedFavRecords[item.id]?.is_active ?? true,
+            last_seen_at: new Date().toISOString(),
+          },
+          { onConflict: "user_id,listing_id" }
+        );
+      }, 450);
+    }
   };
 
   const hideListing = (id: string) => {
@@ -207,6 +380,13 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
       } catch {}
       return next;
     });
+
+    const supabase = getSupabaseBrowserClient();
+    if (supabase && user) {
+      void supabase
+        .from("user_hidden_listings")
+        .upsert({ user_id: user.id, listing_id: id }, { onConflict: "user_id,listing_id" });
+    }
   };
 
   const restoreAllHidden = () => {
@@ -215,6 +395,11 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
     try {
       localStorage.removeItem(STORAGE_KEYS.hidden);
     } catch {}
+
+    const supabase = getSupabaseBrowserClient();
+    if (supabase && user) {
+      void supabase.from("user_hidden_listings").delete().eq("user_id", user.id);
+    }
   };
 
   const isListingNew = useCallback(
@@ -225,13 +410,54 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
         const visitMs = new Date(lastVisitIso).getTime();
         if (!Number.isNaN(visitMs) && seenMs > visitMs) return true;
       }
-      // Also highlight offers discovered in the last 24h
       return Date.now() - seenMs < 24 * 60 * 60 * 1000;
     },
     [lastVisitIso]
   );
 
-  const allListings = useMemo(() => snapshot?.listings ?? [], [snapshot]);
+  // Merge active listings with any archived/removed favorites from Supabase so user sees removed favorites!
+  const allListings = useMemo(() => {
+    const active = snapshot?.listings ?? [];
+    const activeIds = new Set(active.map((l) => l.id));
+    const archivedFavs: Listing[] = [];
+
+    for (const rec of Object.values(savedFavRecords)) {
+      if (!activeIds.has(rec.listing_id)) {
+        archivedFavs.push({
+          id: rec.listing_id,
+          source: (rec.source as SourceId) || "bazos",
+          sourceLabel: rec.source_label,
+          sourceType: "bazar",
+          externalId: rec.listing_id.split(":")[1] ?? rec.listing_id,
+          title: rec.title,
+          description: rec.is_active
+            ? "Uložená oblíbená nabídka (momentálně mimo aktuální stránku výsledků)."
+            : "Tato oblíbená nabídka zmizela nebo byla prodána.",
+          url: rec.url,
+          imageUrl: rec.image_url ?? undefined,
+          priceRaw: rec.price_raw,
+          priceCzk: rec.price_czk,
+          currency: rec.price_czk ? "CZK" : null,
+          chip: "A2338_UNKNOWN",
+          category: "broken_macbook",
+          warnings: [],
+          positives: [],
+          specs: {},
+          relevanceScore: 50,
+          firstSeenAt: rec.last_seen_at,
+          lastSeenAt: rec.last_seen_at,
+        });
+      }
+    }
+
+    return [...active, ...archivedFavs];
+  }, [snapshot, savedFavRecords]);
+
+  const activeIdSet = useMemo(
+    () => new Set((snapshot?.listings ?? []).map((l) => l.id)),
+    [snapshot]
+  );
+
   const visibleBase = useMemo(
     () =>
       showHiddenBanner
@@ -241,19 +467,21 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
   );
 
   const tabCounts = useMemo(() => {
-    const base = visibleBase.filter((item) => !(hideM1 && item.chip === "M1"));
+    const activeVisible = visibleBase.filter(
+      (item) => activeIdSet.has(item.id) && !(hideM1 && item.chip === "M1")
+    );
     return {
-      all: base.length,
-      logic_board: base.filter((i) => i.category === "logic_board").length,
-      broken_macbook: base.filter(
+      all: activeVisible.length,
+      logic_board: activeVisible.filter((i) => i.category === "logic_board").length,
+      broken_macbook: activeVisible.filter(
         (i) => i.category === "broken_macbook" || i.category === "donor_parts"
       ).length,
-      other_part: base.filter(
+      other_part: activeVisible.filter(
         (i) => i.category === "other_part" || i.category === "working_macbook"
       ).length,
       favorites: visibleBase.filter((i) => favorites.includes(i.id)).length,
     };
-  }, [visibleBase, hideM1, favorites]);
+  }, [visibleBase, activeIdSet, hideM1, favorites]);
 
   const filteredListings = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -263,6 +491,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
       if (activeTab === "favorites") {
         if (!favorites.includes(item.id)) return false;
       } else {
+        if (!activeIdSet.has(item.id)) return false;
         if (hideM1 && item.chip === "M1") return false;
         if (activeTab === "logic_board" && item.category !== "logic_board") return false;
         if (
@@ -325,7 +554,9 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
       );
     } else if (sortMode === "price_asc") {
       sorted.sort(
-        (a, b) => (a.priceCzk ?? Number.MAX_SAFE_INTEGER) - (b.priceCzk ?? Number.MAX_SAFE_INTEGER)
+        (a, b) =>
+          (a.priceCzk ?? Number.MAX_SAFE_INTEGER) -
+          (b.priceCzk ?? Number.MAX_SAFE_INTEGER)
       );
     } else if (sortMode === "price_desc") {
       sorted.sort((a, b) => (b.priceCzk ?? -1) - (a.priceCzk ?? -1));
@@ -334,6 +565,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
     return sorted;
   }, [
     visibleBase,
+    activeIdSet,
     activeTab,
     favorites,
     hideM1,
@@ -403,8 +635,29 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
 
           <div className="header-actions">
             <span className="scan-meta">
-              Aktualizováno: <strong className="mono">{formatDateTime(snapshot?.updatedAt)}</strong>
+              Aktualizováno:{" "}
+              <strong className="mono">{formatDateTime(snapshot?.updatedAt)}</strong>
             </span>
+
+            <button
+              id="btn-account-auth"
+              type="button"
+              className="btn"
+              onClick={() => setShowAuthModal(true)}
+            >
+              {user ? (
+                <>
+                  <Cloud size={15} color="#059669" />
+                  {user.email}
+                </>
+              ) : (
+                <>
+                  <UserIcon size={15} />
+                  Přihlásit se
+                </>
+              )}
+            </button>
+
             <button
               id="btn-email-settings"
               type="button"
@@ -412,8 +665,9 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
               onClick={() => setShowSettingsModal(true)}
             >
               <Bell size={15} />
-              E-mail hlídač
+              Návod
             </button>
+
             <button
               id="btn-live-scan"
               type="button"
@@ -422,7 +676,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
               disabled={isScanning}
             >
               <RefreshCw size={15} className={isScanning ? "spin" : ""} />
-              {isScanning ? "Prohledávám zdroje..." : "Aktualizovat živě"}
+              {isScanning ? "Prohledávám 11 zdrojů..." : "Aktualizovat živě"}
             </button>
           </div>
         </div>
@@ -439,7 +693,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
                 onClick={() => setSelectedSource("all")}
               >
                 Všechny zdroje ({okSourceCount}/{totalSourceCount})
-                <span className="source-count">{allListings.length}</span>
+                <span className="source-count">{snapshot.listings.length}</span>
               </button>
 
               {snapshot.sources.map((src) => (
@@ -566,7 +820,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
               </div>
 
               <div className="results-summary">
-                Zobrazeno <strong>{filteredListings.length}</strong> z {visibleBase.length} nabídek
+                Zobrazeno <strong>{filteredListings.length}</strong> nabídek
                 {hiddenIds.length > 0 && (
                   <>
                     {" · "}
@@ -611,7 +865,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
               <Cpu size={32} color="#94a3b8" />
               <h3>
                 {isScanning
-                  ? "Prohledávám české bazary, eBay a Apple e-shopy..."
+                  ? "Prohledávám české bazary, eBay (DE/UK/COM), Kleinanzeigen a Apple e-shopy..."
                   : "Žádné nabídky neodpovídají aktuálnímu filtru"}
               </h3>
               <p>
@@ -634,15 +888,19 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
             <section className="listings-grid" aria-label="Nalezené nabídky">
               {filteredListings.map((item) => {
                 const isFav = favorites.includes(item.id);
+                const favRecord = savedFavRecords[item.id];
+                const isRemoved = Boolean(favRecord && !favRecord.is_active);
                 const noteText = notes[item.id] ?? "";
                 const isEditingNote = editingNoteId === item.id;
-                const isFresh = isListingNew(item);
+                const isFresh = !isRemoved && isListingNew(item);
                 const showImg = Boolean(item.imageUrl) && !failedImages[item.id];
 
                 return (
                   <article
                     key={item.id}
-                    className={`listing-card ${item.chip === "M1" ? "is-m1" : ""}`}
+                    className={`listing-card ${item.chip === "M1" ? "is-m1" : ""} ${
+                      isRemoved ? "is-removed" : ""
+                    }`}
                   >
                     <a
                       href={item.url}
@@ -670,6 +928,9 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
                       <div className="card-media-badges">
                         <div className="badge-row-left">
                           <span className="pill pill-source">{item.sourceLabel}</span>
+                          {isRemoved && (
+                            <span className="pill pill-removed">PRODÁNO / ZMIZELO</span>
+                          )}
                           {isFresh && <span className="pill pill-new">NOVÉ</span>}
                         </div>
 
@@ -683,7 +944,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
                             <AlertTriangle size={12} /> M1
                           </span>
                         )}
-                        {item.chip === "A2338_UNKNOWN" && (
+                        {item.chip === "A2338_UNKNOWN" && !isRemoved && (
                           <span className="pill pill-unknown">A2338 ?</span>
                         )}
                       </div>
@@ -695,7 +956,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
                           {CATEGORY_LABELS[item.category]}
                         </span>
                         <span className="mono">
-                          Shoda {item.relevanceScore}%
+                          {isRemoved ? "Neaktivní" : `Shoda ${item.relevanceScore}%`}
                         </span>
                       </div>
 
@@ -779,7 +1040,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
                             className="note-textarea"
                             placeholder="Vlastní poznámka (např. psal jsem prodejci, zeptat se na Touch ID)..."
                             value={noteText}
-                            onChange={(e) => updateNote(item.id, e.target.value)}
+                            onChange={(e) => updateNote(item, e.target.value)}
                             autoFocus
                           />
                         </div>
@@ -802,7 +1063,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
                         <button
                           type="button"
                           className={`btn btn-icon ${isFav ? "active-fav" : ""}`}
-                          onClick={() => toggleFavorite(item.id)}
+                          onClick={() => toggleFavorite(item)}
                           title={isFav ? "Odebrat z oblíbených" : "Přidat do oblíbených"}
                           aria-label="Oblíbené"
                         >
@@ -868,38 +1129,53 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
 
           {/* Technical Reference Cheat Sheet */}
           <section className="cheatsheet" aria-label="Technický tahák pro A2338 M2">
-            <h2 className="section-title">Tahák při nákupu základní desky pro MacBook Pro 13&quot; M2</h2>
+            <h2 className="section-title">
+              Tahák při nákupu základní desky pro MacBook Pro 13&quot; M2
+            </h2>
             <div className="cheatsheet-grid">
               <div>
                 <div className="cheat-item-label">Kód základní desky (M2)</div>
-                <div className="cheat-item-value mono">
-                  820-02773 · EMC 8162
-                </div>
+                <div className="cheat-item-value mono">820-02773 · EMC 8162</div>
               </div>
               <div>
                 <div className="cheat-item-label">Pozor na záměnu s M1</div>
                 <div className="cheat-item-value">
-                  M1 má taky označení <span className="mono">A2338</span>, ale jinou desku (<span className="mono">820-02020</span>, EMC 3578).
+                  M1 má taky označení <span className="mono">A2338</span>, ale jinou desku (
+                  <span className="mono">820-02020</span>, EMC 3578).
                 </div>
               </div>
               <div>
                 <div className="cheat-item-label">Touch ID párování</div>
                 <div className="cheat-item-value">
-                  Tlačítko Touch ID je spárované s deskou – ideálně kupuj desku <strong>včetně originálního Touch ID</strong>.
+                  Tlačítko Touch ID je spárované s deskou – ideálně kupuj desku{" "}
+                  <strong>včetně originálního Touch ID</strong>.
                 </div>
               </div>
               <div>
                 <div className="cheat-item-label">Modelová čísla M2 (2022)</div>
-                <div className="cheat-item-value mono">
-                  MNEH3, MNEJ3, MNEP3, MNEQ3
-                </div>
+                <div className="cheat-item-value mono">MNEH3, MNEJ3, MNEP3, MNEQ3</div>
               </div>
             </div>
           </section>
         </div>
       </main>
 
-      {/* Email & Backup Modal */}
+      {/* Supabase Auth & Alert Preferences Modal */}
+      {showAuthModal && (
+        <AuthModal
+          user={user}
+          preferences={preferences}
+          onClose={() => setShowAuthModal(false)}
+          onPreferencesSaved={(prefs) => setPreferences(prefs)}
+          onSignedOut={() => {
+            setUser(null);
+            setPreferences(null);
+            setSavedFavRecords({});
+          }}
+        />
+      )}
+
+      {/* Email & Backup Guide Modal */}
       {showSettingsModal && (
         <div
           className="modal-backdrop"
@@ -912,7 +1188,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
         >
           <div className="modal-panel">
             <div className="modal-header">
-              <h2 id="modal-settings-title">Automatické e-mailové hlídání & záloha</h2>
+              <h2 id="modal-settings-title">Jak propojit Supabase + e-mail hlídač</h2>
               <button
                 type="button"
                 className="btn btn-icon"
@@ -923,37 +1199,29 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
               </button>
             </div>
 
-            <p style={{ marginTop: 0, fontSize: "0.86rem", color: "var(--ink-secondary)" }}>
-              GitHub Actions v repozitáři kontroluje každou hodinu všechny zdroje. Jakmile najde novou relevantní nabídku (M2 / A2338), automaticky ti pošle přehledný e-mail.
-            </p>
-
             <div className="guide-step">
-              <strong>1. Nastav cílový e-mail v GitHub Secrets</strong>
-              V repozitáři otevři <em>Settings → Secrets and variables → Actions → New repository secret</em> a přidej{" "}
-              <span className="code-chip">NOTIFY_EMAIL_TO</span> se svou e-mailovou adresou.
+              <strong>1. Supabase databáze (zdarma)</strong>
+              Na supabase.com založ projekt a v <em>SQL Editoru</em> spusť obsah souboru{" "}
+              <span className="code-chip">supabase/schema.sql</span>.
             </div>
 
             <div className="guide-step">
-              <strong>2A. Odesílání přes Gmail (nejrychlejší)</strong>
-              V Google účtu zapni dvoufázové ověření, vygeneruj <em>Heslo aplikace (App Password)</em> a do GitHub Secrets přidej{" "}
-              <span className="code-chip">SMTP_USER</span> (tvůj Gmail) a{" "}
-              <span className="code-chip">SMTP_PASS</span> (16znakové heslo aplikace).
+              <strong>2. Proměnné na Vercelu (pro přihlášení v aplikaci)</strong>
+              Přidej <span className="code-chip">NEXT_PUBLIC_SUPABASE_URL</span> a{" "}
+              <span className="code-chip">NEXT_PUBLIC_SUPABASE_ANON_KEY</span>.
             </div>
 
             <div className="guide-step">
-              <strong>2B. Nebo přes Resend API (zdarma 3 000 e-mailů/měsíc)</strong>
-              Na resend.com získej API klíč a přidej do GitHub Secrets{" "}
+              <strong>3. GitHub Secrets (pro hodinové e-maily i hlídání zmizelých oblíbených)</strong>
+              Přidej <span className="code-chip">SUPABASE_URL</span>,{" "}
+              <span className="code-chip">SUPABASE_SERVICE_ROLE_KEY</span> a pro odesílání buď{" "}
+              <span className="code-chip">SMTP_USER</span> +{" "}
+              <span className="code-chip">SMTP_PASS</span> (Gmail App Password), nebo{" "}
               <span className="code-chip">RESEND_API_KEY</span>.
             </div>
 
-            <div className="guide-step">
-              <strong>3. Volitelně odkaz na tvůj Vercel web</strong>
-              Přidej secret <span className="code-chip">APP_URL</span> (např.{" "}
-              <span className="code-chip">https://tvoje-apka.vercel.app</span>), ať v e-mailu vede odkaz rovnou do aplikace.
-            </div>
-
-            <div style={{ marginTop: 18, paddingTop: 14, borderTop: "1px solid var(--border-subtle)" }}>
-              <strong style={{ fontSize: "0.88rem" }}>Záloha / přenos oblíbených a poznámek (PC ↔ mobil)</strong>
+            <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--border-subtle)" }}>
+              <strong style={{ fontSize: "0.88rem" }}>Lokální záloha (JSON)</strong>
               <div className="backup-row">
                 <button type="button" className="btn" onClick={exportUserData}>
                   <Download size={14} />

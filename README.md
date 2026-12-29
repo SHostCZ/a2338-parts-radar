@@ -1,52 +1,48 @@
 # A2338 M2 Parts Radar
 
-Online webová aplikace (Next.js + Vercel) s automatickým hlídačem (GitHub Actions), která vyhledává aktivní nabídky základní desky **820-02773**, nefunkčních MacBooků Pro 13" M2 (`A2338`) na díly a dalších náhradních dílů napříč českými bazary, eBay i specializovanými e-shopy.
+Online webová aplikace (Next.js + Vercel + Supabase) s automatickým hlídačem (GitHub Actions), která vyhledává aktivní nabídky základní desky **820-02773**, nefunkčních MacBooků Pro 13" M2 (`A2338`) na díly a dalších náhradních dílů.
 
 ## Co aplikace umí
 
-- **Prohledávání více zdrojů najednou:** Bazoš.cz, Sbazar.cz, Aukro.cz, eBay.de, eBay.com, iFixit EU, ReplaceBase EU, FixShop.cz + přímé předfiltrované odkazy na Allegro.cz, Kleinanzeigen.de, Facebook Marketplace, AliExpress (`820-02773`), AppleParts.io a PowerbookMedic.
-- **Chytrý klasifikátor pro MacBook Pro 13" M2 (A2338):**
-  - Automaticky rozlišuje **M2 (`820-02773`, EMC 8162)** vs. **M1 (`820-02020`, EMC 3578)**, které sdílejí označení `A2338`, ale nemají kompatibilní základní desku.
-  - Rozpoznává kategorie: *Základní deska*, *Nefunkční / na díly*, *Ostatní díly*.
+- **11 živých zdrojů:** Bazoš.cz, Sbazar.cz, Aukro.cz, eBay.de, eBay.co.uk, eBay.com, Kleinanzeigen.de, AppleParts.io, iFixit EU, ReplaceBase EU a FixShop.cz + přímé odkazy na Allegro.cz, Facebook Marketplace, AliExpress (`820-02773`) a PowerbookMedic.
+- **Chytrý klasifikátor pro MacBook Pro 13" M2 (`A2338`):**
+  - Rozlišuje **M2 (`820-02773`, EMC 8162)** vs. **M1 (`820-02020`, EMC 3578)** i u inzerátů, které nepíší přesný kód `A2338` (např. *MacBook Pro M2 2022 rozbitý displej*).
   - Varuje před **iCloud lockem**, **MDM profilem**, **politím / oxidací** a chybějícím **Touch ID**.
-  - Přepočítává cizí měny (EUR, USD, GBP) na Kč pro snadné řazení a filtrování.
-- **Oblíbené nabídky, poznámky a skrývání:** Ukládáno lokálně v prohlížeči s možností exportu/importu JSON (přenos mezi PC a mobilem).
-- **Automatické e-mailové hlídání každou hodinu:** Přes GitHub Actions zdarma (podpora pro Gmail SMTP i Resend API).
+- **Přihlášení přes Supabase + cloudová synchronizace:**
+  - Přihlášení e-mailem (heslo nebo Magic Link).
+  - Oblíbené nabídky, poznámky a nastavení hlídače se ukládají do cloudu (PC i mobil).
+- **Automatické hodinové e-maily (GitHub Actions):**
+  - Pošle e-mail na adresu přihlášeného uživatele při **nových nabídkách** (podle tvého cenového filtru).
+  - Pošle upozornění **„PRODÁNO / ZMIZELO“**, jakmile některá z tvých oblíbených nabídek zmizí.
 
 ---
 
-## Nasazení na Vercel (zdarma)
+## Rychlé nastavení (Supabase + Vercel + GitHub Actions)
 
-1. Přihlas se na [vercel.com](https://vercel.com) přes svůj GitHub účet.
-2. Klikni na **Add New → Project**.
-3. Vyber tento repozitář (`a2338-parts-radar`) a klikni na **Deploy**.
-4. Hotovo – během ~1 minuty dostaneš vlastní online URL dostupnou z mobilu i PC.
+### 1. Supabase (zdarma)
+1. Vytvoř projekt na [supabase.com](https://supabase.com).
+2. V **SQL Editoru** spusť celý obsah souboru [`supabase/schema.sql`](supabase/schema.sql).
+3. V **Project Settings → API** si zkopíruj:
+   - `Project URL`
+   - `anon public` klíč
+   - `service_role` klíč (pro GitHub Actions)
 
----
+### 2. Vercel (webová aplikace)
+1. Na [vercel.com](https://vercel.com) importuj repozitář `SHostCZ/a2338-parts-radar`.
+2. V **Settings → Environment Variables** přidej:
+   - `NEXT_PUBLIC_SUPABASE_URL` = tvá Supabase Project URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = tvůj `anon public` klíč
+3. Spusť **Deploy / Redeploy** a v aplikaci se přihlas svým e-mailem.
 
-## Zapnutí hodinového e-mailového hlídače (GitHub Actions)
-
+### 3. GitHub Actions (hodinové e-maily)
 V repozitáři otevři **Settings → Secrets and variables → Actions → New repository secret** a přidej:
 
-| Secret | Povinný | Popis |
-| --- | --- | --- |
-| `NOTIFY_EMAIL_TO` | Ano | Tvůj e-mail, na který mají chodit nové nabídky |
-| `SMTP_USER` | Pro Gmail | Tvá Gmail adresa (např. `jmeno@gmail.com`) |
-| `SMTP_PASS` | Pro Gmail | 16znakové **Heslo aplikace (App Password)** z Google účtu |
-| `RESEND_API_KEY` | Nebo Resend | Alternativa ke Gmailu – API klíč z [resend.com](https://resend.com) (3 000 e-mailů/měsíc zdarma) |
-| `APP_URL` | Volitelný | URL tvé aplikace na Vercelu (přidá odkaz do e-mailu) |
-| `NOTIFY_MAX_PRICE_CZK` | Volitelný | Maximální cena v Kč, nad kterou se neposílá upozornění (např. `15000`) |
+| Secret | Popis |
+| --- | --- |
+| `SUPABASE_URL` | Tvá Supabase Project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Tvůj `service_role` klíč ze Supabase |
+| `SMTP_USER` + `SMTP_PASS` | Gmail adresa + 16znakové **Heslo aplikace (App Password)** |
+| *(nebo)* `RESEND_API_KEY` | Alternativa ke Gmailu – API klíč z [resend.com](https://resend.com) |
+| `APP_URL` | *(volitelný)* Tvá výsledná URL na Vercelu |
 
-Po nastavení secretů můžeš hlídač hned otestovat v záložce **Actions → A2338 M2 Parts Monitor → Run workflow**.
-
-## Lokální vývoj
-
-```bash
-npm install
-npm run dev
-```
-
-Další příkazy:
-- `npm run test` – spustí testy klasifikátoru a parserů
-- `npm run monitor` – spustí jednorázově skript hlídače lokálně
-- `npm run build` – produkční build pro Vercel
+Hlídač pak běží každou hodinu automaticky a lze jej kdykoli otestovat ručně v záložce **Actions → A2338 M2 Parts Monitor → Run workflow**.

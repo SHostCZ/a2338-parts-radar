@@ -2,7 +2,13 @@ import { parsePrice } from "../classifier";
 import type { RawListing } from "../types";
 import { cleanWhitespace, fetchJson } from "./http";
 
-const AUKRO_QUERIES = ["A2338", "MacBook Pro M2 13", "820-02773"];
+const AUKRO_QUERIES = [
+  "A2338",
+  "MacBook Pro M2",
+  "MacBook Pro 13 2022",
+  "820-02773",
+  "MacBook Pro dily",
+];
 
 export const AUKRO_SEARCH_URL = "https://aukro.cz/vysledky-vyhledavani?text=A2338";
 

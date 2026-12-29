@@ -140,37 +140,66 @@ const OTHER_PART_PATTERNS = [
   /\b(displej|display|lcd|screen|baterie|battery|klavesnice|keyboard|trackpad|touchpad|topcase|top\s*case|bottom\s*case|spodni\s*kryt|ventilator|fan|reproduktor|speaker|pant|hinge|flex|touchbar|touch\s*bar|kamera|webcam|heatsink|chladic|palmrest|sasi|chassis)\b/i,
 ];
 
+const NOISE_TITLE_PREFIX_PATTERNS = [
+  /^\s*(pouzdro|obal|kryt|folie|tvrzene\s*sklo|brasna|batoh|case|sleeve|cover|shell|skin|sticker|nalepka|nabijecka|adapter|kabel|charger|power\s*adapter|hub|redukce|dock)\b/i,
+  /\b(pouzdro\s+na|obal\s+na|kryt\s+na|folie\s+na|sklo\s+na|sleeve\s+for|case\s+for|cover\s+for|charger\s+for|nabijecka\s+pro|adapter\s+pro)\b/i,
+];
+
 /**
- * Checks whether a raw listing is actually relevant to MacBook Pro 13" A2338 / M2 parts.
- * Filters out pure accessories (cases, sleeves, chargers) and completely unrelated models (A1708, A2159, 14", 16", Air).
+ * Checks whether a raw listing is relevant to MacBook Pro 13" A2338 / M2 parts or donor units.
+ * Key insight: Plain "M2" MacBook Pro (excluding M2 Pro / M2 Max / 14" / 16" / Air) IS always the 13" A2338!
  */
 export function isRelevantListing(raw: RawListing): boolean {
+  const titleFolded = fold(raw.title);
   const combined = fold(`${raw.title} ${raw.description}`);
 
-  // Must reference A2338, 820-02773, or MacBook Pro 13 M2
-  const mentionsTarget =
+  const explicitA2338 =
     combined.includes("a2338") ||
-    /820[\s-]?02773/.test(combined) ||
+    /820[\s-]?(?:02773|02020)/.test(combined) ||
     combined.includes("emc 8162") ||
-    (/macbook\s*pro/.test(combined) &&
-      /\bm2\b/.test(combined) &&
-      (/\b13\b/.test(combined) || combined.includes('13"') || combined.includes("13,3") || combined.includes("13.3")));
+    /\b(mneh3|mnej3|mnep3|mneq3)\b/.test(combined);
 
-  if (!mentionsTarget) return false;
+  const isPlainM2Pro =
+    /macbook\s*pro/.test(combined) &&
+    /\bm2\b/.test(combined) &&
+    !/\bm2\s*(pro|max|ultra)\b/.test(combined);
 
-  // Exclude unrelated MacBook Air or 14/16" models if A2338 / 820-02773 is NOT explicitly mentioned
-  if (!combined.includes("a2338") && !/820[\s-]?02773/.test(combined)) {
-    if (/\b(air|a2681|a2337|a2442|a2485|a2779|a2780|14"|16"|15")\b/.test(combined)) {
+  const isPro13Year2022 =
+    /macbook\s*pro/.test(combined) &&
+    (/\b13\b/.test(combined) || combined.includes('13"') || combined.includes("13,3") || combined.includes("13.3")) &&
+    /\b2022\b/.test(combined);
+
+  const isBrokenMacBookPro13 =
+    /macbook\s*pro/.test(combined) &&
+    (/\b13\b/.test(combined) || combined.includes('13"')) &&
+    BROKEN_MACBOOK_PATTERNS.some((re) => re.test(combined)) &&
+    !/\b(2012|2013|2014|2015|2016|2017|2018|2019|intel|i5|i7|a1502|a1706|a1708|a1989|a2159|a2251|a2289)\b/.test(
+      combined
+    );
+
+  if (!explicitA2338 && !isPlainM2Pro && !isPro13Year2022 && !isBrokenMacBookPro13) {
+    return false;
+  }
+
+  // Exclude unrelated MacBook Air or 14"/15"/16" models if A2338 / 820-02773 is NOT explicitly mentioned
+  if (!explicitA2338) {
+    if (
+      /\b(air|a2681|a2337|a2442|a2485|a2779|a2780|a2918|a2992|14"|15"|16"|14\s*palc|16\s*palc|14\.2|16\.2)\b/.test(
+        combined
+      )
+    ) {
       return false;
     }
   }
 
-  // Filter out accessories (cases, sleeves, chargers, films) unless it also mentions logic board / broken MacBook
+  // Filter out pure accessories (cases, sleeves, chargers, films) unless it also mentions logic board / broken MacBook
   const isLogicBoard = LOGIC_BOARD_PATTERNS.some((re) => re.test(combined));
   const isBroken = BROKEN_MACBOOK_PATTERNS.some((re) => re.test(combined));
   if (!isLogicBoard && !isBroken) {
-    const titleFolded = fold(raw.title);
-    if (NOISE_ACCESSORY_PATTERNS.some((re) => re.test(titleFolded))) {
+    if (
+      NOISE_TITLE_PREFIX_PATTERNS.some((re) => re.test(titleFolded)) ||
+      NOISE_ACCESSORY_PATTERNS.some((re) => re.test(titleFolded))
+    ) {
       return false;
     }
   }

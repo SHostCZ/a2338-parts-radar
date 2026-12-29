@@ -3,7 +3,10 @@ export type SourceId =
   | "sbazar"
   | "aukro"
   | "ebay_de"
+  | "ebay_uk"
   | "ebay_com"
+  | "kleinanzeigen"
+  | "appleparts"
   | "ifixit"
   | "replacebase"
   | "fixshop";
@@ -91,4 +94,31 @@ export interface ExternalPortalLink {
   type: SourceType;
   description: string;
   url: string;
+}
+
+export interface UserPreferences {
+  user_id: string;
+  email: string;
+  notify_new_listings: boolean;
+  notify_removed_favorites: boolean;
+  notify_include_m1: boolean;
+  notify_max_price_czk: number | null;
+}
+
+export interface SavedFavoriteRecord {
+  user_id: string;
+  listing_id: string;
+  source: string;
+  source_label: string;
+  title: string;
+  url: string;
+  price_raw: string;
+  price_czk: number | null;
+  image_url: string | null;
+  note: string;
+  is_active: boolean;
+  missing_count: number;
+  last_seen_at: string;
+  removed_at: string | null;
+  removed_notified_at: string | null;
 }

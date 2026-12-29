@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { runAllScrapers } from "@/lib/scrapers";
 import { readCachedSnapshot } from "@/lib/snapshot";
 
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 export async function GET() {
   try {

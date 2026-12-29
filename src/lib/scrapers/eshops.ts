@@ -3,6 +3,9 @@ import { parsePrice } from "../classifier";
 import type { RawListing } from "../types";
 import { cleanWhitespace, fetchJson, fetchText } from "./http";
 
+export const APPLEPARTS_SEARCH_URL =
+  "https://appleparts.io/search?q=820-02773";
+
 export const IFIXIT_SEARCH_URL =
   "https://www.ifixit.com/Search?doctype=product&query=A2338+M2";
 
@@ -168,4 +171,60 @@ export async function scrapeFixShop(): Promise<RawListing[]> {
   });
 
   return results;
+}
+
+/**
+ * Scrapes AppleParts.io (specialist in genuine Apple logic boards, Shopify storefront).
+ */
+export async function scrapeAppleParts(): Promise<RawListing[]> {
+  const queries = ["820-02773", "A2338 M2", "A2338 logic board"];
+  const all = new Map<string, RawListing>();
+
+  const settled = await Promise.allSettled(
+    queries.map(async (q) => {
+      const url = `https://appleparts.io/search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product&resources[limit]=20`;
+      const json = await fetchJson<ShopifySuggestResponse>(url);
+      const products = json.resources?.results?.products ?? [];
+      return products.map<RawListing>((p) => {
+        const priceRaw = p.price ? `$${p.price}` : "Neuvedeno";
+        const { priceCzk, currency } = parsePrice(priceRaw, "USD");
+        const itemUrl = p.url
+          ? p.url.startsWith("http")
+            ? p.url
+            : `https://appleparts.io${p.url}`
+          : APPLEPARTS_SEARCH_URL;
+
+        return {
+          source: "appleparts",
+          sourceLabel: "AppleParts.io",
+          sourceType: "eshop",
+          externalId: String(p.id),
+          title: cleanWhitespace(p.title ?? ""),
+          description: cleanWhitespace((p.body ?? "").replace(/<[^>]+>/g, " ")).slice(0, 260),
+          url: itemUrl,
+          imageUrl: p.image || undefined,
+          priceRaw,
+          priceCzk,
+          currency,
+          location: "AppleParts.io (doručuje do ČR)",
+        };
+      });
+    })
+  );
+
+  let anySuccess = false;
+  let lastError: unknown;
+  for (const res of settled) {
+    if (res.status === "fulfilled") {
+      anySuccess = true;
+      for (const item of res.value) {
+        if (item.title) all.set(item.externalId, item);
+      }
+    } else {
+      lastError = res.reason;
+    }
+  }
+
+  if (!anySuccess && lastError) throw lastError;
+  return Array.from(all.values());
 }

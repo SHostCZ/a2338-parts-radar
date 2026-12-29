@@ -6,8 +6,11 @@ import { cleanWhitespace, fetchText } from "./http";
 const BAZOS_QUERIES = [
   "A2338",
   "820-02773",
-  "MacBook Pro M2 13",
-  "MacBook Pro M2 deska",
+  "MacBook Pro M2",
+  "MacBook Pro 13 2022",
+  "MacBook Pro M2 dily",
+  "MacBook Pro 13 dily",
+  "MacBook Pro nefunkcni",
 ];
 
 export const BAZOS_SEARCH_URL =

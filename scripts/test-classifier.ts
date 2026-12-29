@@ -142,4 +142,49 @@ const ebayParsed = parseEbayHtml(ebaySample, {
 assert.equal(ebayParsed.length, 1);
 assert.equal(ebayParsed[0].externalId, "315000111222");
 
+import { parseKleinanzeigenHtml } from "../src/lib/scrapers/kleinanzeigen";
+
+// 4. Broadened M2 matching (without explicit A2338 or 13") & excluding 14" M2 Pro
+const plainM2NoCode: RawListing = {
+  source: "bazos",
+  sourceLabel: "Bazoš.cz",
+  sourceType: "bazar",
+  externalId: "321",
+  title: "MacBook Pro M2 2022 rozbitý displej",
+  description: "Plně funkční základní deska, bez iCloudu",
+  url: "https://pc.bazos.cz/inzerat/321/mbp-m2.php",
+  priceRaw: "9 000 Kč",
+  priceCzk: 9000,
+  currency: "CZK",
+};
+assert.equal(isRelevantListing(plainM2NoCode), true);
+
+const m2Pro14: RawListing = {
+  source: "bazos",
+  sourceLabel: "Bazoš.cz",
+  sourceType: "bazar",
+  externalId: "654",
+  title: 'MacBook Pro 14" M2 Pro 16GB 512GB na díly',
+  description: "Model A2779",
+  url: "https://pc.bazos.cz/inzerat/654/mbp-14.php",
+  priceRaw: "18 000 Kč",
+  priceCzk: 18000,
+  currency: "CZK",
+};
+assert.equal(isRelevantListing(m2Pro14), false);
+
+const kleinanzeigenSample = `
+  <article class="aditem" data-adid="2899112233">
+    <div class="aditem-main--top--left">10115 Berlin</div>
+    <div class="aditem-main--top--right">Heute, 11:20</div>
+    <h2><a class="ellipsis" href="/s-anzeige/macbook-pro-a2338-m2-defekt/2899112233">MacBook Pro A2338 M2 Display Defekt</a></h2>
+    <p class="aditem-main--middle--description">Logic board funktioniert einwandfrei, 8GB 256GB</p>
+    <p class="aditem-main--middle--price-shipping--price">350 € VB</p>
+  </article>
+`;
+const kaParsed = parseKleinanzeigenHtml(kleinanzeigenSample);
+assert.equal(kaParsed.length, 1);
+assert.equal(kaParsed[0].externalId, "2899112233");
+assert.equal(kaParsed[0].currency, "EUR");
+
 console.log("✓ Všechny testy klasifikátoru a parserů prošly úspěšně!");

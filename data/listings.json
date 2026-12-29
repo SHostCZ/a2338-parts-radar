@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T17:47:31.930Z",
+  "updatedAt": "2026-12-29T17:48:26.937Z",
   "sources": [
     {
       "source": "bazos",
@@ -7,7 +7,7 @@
       "type": "bazar",
       "ok": true,
       "count": 8,
-      "durationMs": 1497,
+      "durationMs": 1769,
       "searchUrl": "https://pc.bazos.cz/?hledat=A2338&rubriky=pc&hlokalita=&humkreis=25&cenaod=&cenado=&Submit=Hledat&order="
     },
     {
@@ -15,8 +15,8 @@
       "label": "Bazoš.sk",
       "type": "bazar",
       "ok": true,
-      "count": 15,
-      "durationMs": 1354,
+      "count": 14,
+      "durationMs": 1764,
       "searchUrl": "https://pc.bazos.sk/?hledat=A2338&rubriky=pc&hlokalita=&humkreis=25&cenaod=&cenado=&Submit=Hledat&order="
     },
     {
@@ -25,26 +25,28 @@
       "type": "bazar",
       "ok": true,
       "count": 7,
-      "durationMs": 936,
+      "durationMs": 987,
       "searchUrl": "https://www.sbazar.cz/hledej/A2338"
     },
     {
       "source": "aukro",
       "label": "Aukro.cz",
       "type": "marketplace",
-      "ok": true,
-      "count": 6,
-      "durationMs": 1132,
+      "ok": false,
+      "count": 0,
+      "durationMs": 18401,
+      "error": "HTTP 403 (bot-check/block)",
       "searchUrl": "https://aukro.cz/vysledky-vyhledavani?text=A2338"
     },
     {
       "source": "ebay_de",
       "label": "eBay.de",
       "type": "marketplace",
-      "ok": true,
-      "count": 1,
-      "durationMs": 750,
-      "searchUrl": "https://www.ebay.de/sch/i.html?_nkw=820-02773+OR+A2338+M2+logic+board&_sop=10"
+      "ok": false,
+      "count": 0,
+      "durationMs": 6325,
+      "error": "HTTP 403 (bot-check/block)",
+      "searchUrl": "https://www.ebay.de/sch/i.html?_nkw=820-02773+logic+board&_sop=10"
     },
     {
       "source": "ebay_uk",
@@ -52,7 +54,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 750,
+      "durationMs": 884,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.co.uk/sch/i.html?_nkw=820-02773+OR+A2338+M2+logic+board&_sop=10"
     },
@@ -62,7 +64,7 @@
       "type": "marketplace",
       "ok": false,
       "count": 0,
-      "durationMs": 858,
+      "durationMs": 917,
       "error": "HTTP 403 Forbidden",
       "searchUrl": "https://www.ebay.com/sch/i.html?_nkw=820-02773+A2338+M2+logic+board&_sop=10"
     },
@@ -71,8 +73,8 @@
       "label": "Kleinanzeigen.de",
       "type": "bazar",
       "ok": true,
-      "count": 8,
-      "durationMs": 1331,
+      "count": 0,
+      "durationMs": 13841,
       "searchUrl": "https://www.kleinanzeigen.de/s-a2338-m2/k0"
     },
     {
@@ -81,7 +83,7 @@
       "type": "eshop",
       "ok": false,
       "count": 0,
-      "durationMs": 1199,
+      "durationMs": 1509,
       "error": "HTTP 404 Not Found",
       "searchUrl": "https://appleparts.io/search?q=820-02773"
     },
@@ -91,7 +93,7 @@
       "type": "eshop",
       "ok": true,
       "count": 6,
-      "durationMs": 976,
+      "durationMs": 1194,
       "searchUrl": "https://www.ifixit.com/Search?doctype=product&query=A2338+M2"
     },
     {
@@ -100,7 +102,7 @@
       "type": "eshop",
       "ok": true,
       "count": 0,
-      "durationMs": 929,
+      "durationMs": 1162,
       "searchUrl": "https://www.replacebase.eu/catalogsearch/result/?q=A2338+M2"
     },
     {
@@ -109,40 +111,11 @@
       "type": "eshop",
       "ok": true,
       "count": 0,
-      "durationMs": 1130,
+      "durationMs": 1507,
       "searchUrl": "https://www.fixshop.cz/vyhledavani/?q=A2338"
     }
   ],
   "listings": [
-    {
-      "source": "ebay_de",
-      "sourceLabel": "eBay.de",
-      "sourceType": "marketplace",
-      "externalId": "267868335727",
-      "title": "LOGICBOARD APPLE MACBOOK PRO 13\" M2 A2338 2022 820-02773 16GB 512GB + Touch ID",
-      "description": "Gebraucht · Gewerblich (ucanfixitde) · s originálním Touch ID · oder Preisvorschlag",
-      "url": "https://www.ebay.de/itm/267868335727",
-      "imageUrl": "https://i.ebayimg.com/images/g/0SkAAeSw1KhoLzjK/s-l500.webp",
-      "priceRaw": "EUR 399,99",
-      "location": "DE (eBay.de)",
-      "priceCzk": 10080,
-      "currency": "EUR",
-      "id": "ebay_de:267868335727",
-      "chip": "M2",
-      "category": "logic_board",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {
-        "boardCode": "820-02773",
-        "ram": "16 GB",
-        "ssd": "512 GB"
-      },
-      "relevanceScore": 100,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
-    },
     {
       "source": "ifixit",
       "sourceLabel": "iFixit",
@@ -166,87 +139,7 @@
       "specs": {},
       "relevanceScore": 97,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
-    },
-    {
-      "source": "aukro",
-      "sourceLabel": "Aukro.cz",
-      "sourceType": "marketplace",
-      "externalId": "7146716238",
-      "title": "MacBook Pro 13\" M2 CZ 2022 Vesmírně šedý (Nefunkční / na díly)",
-      "description": "Stav: Nefunkční / na díly · Aukce (Žádný příhoz) · Prodejce: Alza_prodej · Končí za 6 dní",
-      "url": "https://aukro.cz/macbook-macbook-pro-13-m2-cz-2022-vesmirne-sedy-7146716238",
-      "imageUrl": "https://cdn.aukro.cz/images/sk1798454451158/thumbnail/macbook-macbook-pro-13-m2-cz-2022-vesmirne-sedy-320210094.jpeg",
-      "priceRaw": "4 239 Kč",
-      "priceCzk": 4239,
-      "currency": "CZK",
-      "location": "Pobočky Alza.cz",
-      "postedAt": "Aukce (končí za 6 dní)",
-      "id": "aukro:7146716238",
-      "chip": "M2",
-      "category": "broken_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {},
-      "relevanceScore": 91,
-      "firstSeenAt": "2026-12-29T17:35:46.384Z",
-      "lastSeenAt": "2026-12-29T17:35:46.384Z"
-    },
-    {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
-      "externalId": "3610660666",
-      "title": "MacBook Pro 2022 M2 Chip mit defektem Akku (13\" A2338)",
-      "description": "Defekt: defekter Akku, 13\" M2 8GB RAM 2022",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/macbook-pro-2022-m2-chip-mit-defekten-akku/3610660666-278-1110",
-      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/73/732819d6-96f9-434a-aad9-6583feeb40ac?rule=$_2.AUTO",
-      "priceRaw": "400 € VB",
-      "location": "DE · 44137 Innenstadt-West",
-      "priceCzk": 10080,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3610660666",
-      "chip": "M2",
-      "category": "broken_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {
-        "ram": "8 GB"
-      },
-      "relevanceScore": 91,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
-    },
-    {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
-      "externalId": "3243048906",
-      "title": "Apple MacBook Pro 13\" 256GB 2022 M2 MNEH3D/A A2338 Bildschirm defekt",
-      "description": "Defekt: Bildschirm defekt, MNEH3D/A A2338 · Versand möglich",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/apple-macbook-pro-13-256gb-2022-m2-mneh3d-a-a2338-bildschirm-def/3243048906-278-9194",
-      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/53/53666399-4254-4183-bd1a-0103f6dd04c1?rule=$_2.AUTO",
-      "priceRaw": "499 €",
-      "location": "DE · 76133 Karlsruhe",
-      "priceCzk": 12575,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3243048906",
-      "chip": "M2",
-      "category": "broken_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {
-        "ssd": "256 GB"
-      },
-      "relevanceScore": 91,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -276,7 +169,7 @@
       },
       "relevanceScore": 78,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos",
@@ -305,7 +198,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -334,7 +227,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -363,7 +256,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -392,7 +285,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -421,7 +314,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -450,36 +343,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
-    },
-    {
-      "source": "bazos_sk",
-      "sourceLabel": "Bazoš.sk",
-      "sourceType": "bazar",
-      "externalId": "197020743",
-      "title": "Apple MacBook Pro 13” M2 – 8GB RAM / 256GB SSD",
-      "description": "**Apple macbook pro 13” m2 – 8GB RAM / 256GB SSD** Predám výkonný a kompaktný notebook **Apple macbook pro 13” s čipom m2**, ktorý ponúka skvelý výkon, výbornú výdrž batérie a prémiové hliníkové spracovanie. 🔥 **VÝKONNÝ APPLE m2** Notebook je ideálny na každodennú prácu, štúdium, kancelársk ...",
-      "url": "https://pc.bazos.sk/inzerat/197020743/apple-macbook-pro-13-m2-8gb-ram-256gb-ssd.php",
-      "imageUrl": "https://www.bazos.sk/img/1t/743/197020743.jpg",
-      "priceRaw": "799 €",
-      "priceCzk": 20135,
-      "currency": "EUR",
-      "location": "SK · Bratislava821 08",
-      "postedAt": "30.10. 2026",
-      "id": "bazos_sk:197020743",
-      "chip": "M2",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {
-        "ram": "8 GB",
-        "ssd": "256 GB"
-      },
-      "relevanceScore": 73,
-      "firstSeenAt": "2026-12-29T16:45:39.946Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "sbazar",
@@ -505,7 +369,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "sbazar",
@@ -531,7 +395,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "sbazar",
@@ -557,7 +421,7 @@
       "specs": {},
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "sbazar",
@@ -585,7 +449,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "sbazar",
@@ -614,184 +478,7 @@
       },
       "relevanceScore": 73,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
-    },
-    {
-      "source": "aukro",
-      "sourceLabel": "Aukro.cz",
-      "sourceType": "marketplace",
-      "externalId": "7140458650",
-      "title": "Apple MacBook Pro 13\" M2 (2022) Silver",
-      "description": "Stav: Použité · Kup teď · Prodejce: igurusk1",
-      "url": "https://aukro.cz/apple-macbook-pro-13-m2-2022-silver-8jadrove-cpu-10jadrove-7140458650",
-      "imageUrl": "https://cdn.aukro.cz/images/sk1793993192426/thumbnail/apple-macbook-pro-13-m2-2022-silver-8jadrove-cpu-10jadrove-306733163.jpeg",
-      "priceRaw": "19 241 Kč",
-      "priceCzk": 19241,
-      "currency": "CZK",
-      "location": "Košice",
-      "id": "aukro:7140458650",
-      "chip": "M2",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {},
-      "relevanceScore": 73,
-      "firstSeenAt": "2026-12-29T17:35:46.384Z",
-      "lastSeenAt": "2026-12-29T17:35:46.384Z"
-    },
-    {
-      "source": "aukro",
-      "sourceLabel": "Aukro.cz",
-      "sourceType": "marketplace",
-      "externalId": "7138893805",
-      "title": "MacBook Pro 13\" M2 (2022) 8GB RAM, 512GB SSD, Silver",
-      "description": "Stav: Vynikající · Kup teď · Prodejce: igurusk1",
-      "url": "https://aukro.cz/macbook-pro-13-m2-2022-8gb-ram-512gb-ssd-silver-stav-vynikajici-7138893805",
-      "imageUrl": "https://cdn.aukro.cz/images/sk1792961431450/thumbnail/macbook-pro-13-m2-2022-8gb-ram-512gb-ssd-silver-stav-vynikajici-304202832.jpeg",
-      "priceRaw": "19 992 Kč",
-      "priceCzk": 19992,
-      "currency": "CZK",
-      "location": "Košice",
-      "id": "aukro:7138893805",
-      "chip": "M2",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {
-        "ram": "8 GB",
-        "ssd": "512 GB"
-      },
-      "relevanceScore": 73,
-      "firstSeenAt": "2026-12-29T17:35:46.384Z",
-      "lastSeenAt": "2026-12-29T17:35:46.384Z"
-    },
-    {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
-      "externalId": "3576657308",
-      "title": "MacBook Pro 13 Zoll M2 2022 A2338",
-      "description": "Sehr gut · Versand möglich",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/macbook-pro-13-zoll-m2-2022-a2338/3576657308-278-4321",
-      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/39/393de443-44bf-44a9-a79e-0dc710e08ad3?rule=$_2.AUTO",
-      "priceRaw": "550 €",
-      "location": "DE · 60528 Niederrad",
-      "priceCzk": 13860,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3576657308",
-      "chip": "M2",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {},
-      "relevanceScore": 73,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
-    },
-    {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
-      "externalId": "3034827769",
-      "title": "Apple MacBook Pro A2338 (13\") M2 8GB RAM 512GB SSD Space Gray",
-      "description": "Gewerblicher Anbieter",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/apple-macbook-pro-a2338-13-m2-8gb-ram-512gb-ssd-space-gray/3034827769-278-2104",
-      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/0a/0a647982-e356-4dd8-9026-feef7f887592?rule=$_2.AUTO",
-      "priceRaw": "880 €",
-      "location": "DE · 40625 Gerresheim",
-      "priceCzk": 22176,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3034827769",
-      "chip": "M2",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {
-        "ram": "8 GB",
-        "ssd": "512 GB"
-      },
-      "relevanceScore": 73,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
-    },
-    {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
-      "externalId": "3516259804",
-      "title": "MacBook Pro 2022 13.3 M2 8GB 512GB – Bildschirm defekt",
-      "description": "Defekt: Bildschirm defekt, ansonsten einwandfrei · Versand möglich",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/mac-book-2022-13-30-m2-8gb-512/3516259804-278-3176",
-      "priceRaw": "349 € VB",
-      "location": "DE · 30449 Linden-Limmer",
-      "priceCzk": 8795,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3516259804",
-      "chip": "A2338_UNKNOWN",
-      "category": "broken_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {
-        "ram": "8 GB",
-        "ssd": "512 GB"
-      },
-      "relevanceScore": 71,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
-    },
-    {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
-      "externalId": "3609473591",
-      "title": "M1 / M2 MacBook Pro Bildschirm A2338 DEFEKT",
-      "description": "Defekter Screen mit Riss · Versand möglich",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/m1-m2-macbook-pro-bildschirm-a2338-defekt/3609473591-278-5651",
-      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/0c/0c80278e-3670-4545-92eb-9b511d77cfc8?rule=$_2.AUTO",
-      "priceRaw": "15 €",
-      "location": "DE · 91235 Velden",
-      "priceCzk": 378,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3609473591",
-      "chip": "A2338_UNKNOWN",
-      "category": "broken_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 71,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
-    },
-    {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
-      "externalId": "3583465400",
-      "title": "MacBook Pro 13\" M1 / M2 (A2338) Displayeinheit - Silber - defekt",
-      "description": "Defekte Displayeinheit · Versand möglich",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/macbook-pro-13-m1-m2-a2338-displayeinheit-silber-defekt/3583465400-278-20624",
-      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/99/9981771d-b337-4f3e-8fef-487c11081336?rule=$_2.AUTO",
-      "priceRaw": "35 € VB",
-      "location": "DE · 01217 Dresden",
-      "priceCzk": 882,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3583465400",
-      "chip": "A2338_UNKNOWN",
-      "category": "broken_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 71,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos",
@@ -819,7 +506,7 @@
       "specs": {},
       "relevanceScore": 69,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos",
@@ -845,7 +532,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos",
@@ -872,7 +559,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -899,7 +586,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -923,7 +610,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "sbazar",
@@ -947,7 +634,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "sbazar",
@@ -974,7 +661,7 @@
       },
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "ifixit",
@@ -997,56 +684,7 @@
       "specs": {},
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
-    },
-    {
-      "source": "aukro",
-      "sourceLabel": "Aukro.cz",
-      "sourceType": "marketplace",
-      "externalId": "7070754544",
-      "title": "Konektor USB-C A1989/A1990/A2141/A2159/A2251/A2289/A2338 pro MacBook",
-      "description": "Stav: Použité · Kup teď · Prodejce: james_flashpoint",
-      "url": "https://aukro.cz/konektor-usb-c-a1989-a1990-a2141-a2159-a2251-a2289-a2338-pro-macbook-7070754544",
-      "imageUrl": "https://cdn.aukro.cz/images/sk1726229054237/thumbnail/konektor-usb-c-a1989-a1990-a2141-a2159-a2251-a2289-a2338-pro-macbook-204781797.jpeg",
-      "priceRaw": "799 Kč",
-      "priceCzk": 799,
-      "currency": "CZK",
-      "location": "Praha 10",
-      "id": "aukro:7070754544",
-      "chip": "A2338_UNKNOWN",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 53,
-      "firstSeenAt": "2026-12-29T17:35:46.384Z",
-      "lastSeenAt": "2026-12-29T17:35:46.384Z"
-    },
-    {
-      "source": "aukro",
-      "sourceLabel": "Aukro.cz",
-      "sourceType": "marketplace",
-      "externalId": "7144850457",
-      "title": "MacBook Pro 13\" 2022 / M2 / 8GB / 256GB SSD / Space Gray",
-      "description": "Stav: Použité · Kup teď · Prodejce: mac_point",
-      "url": "https://aukro.cz/macbook-pro-13-2022-m2-8gb-256gb-ssd-space-gray-7144850457",
-      "imageUrl": "https://cdn.aukro.cz/images/sk1796890230501/thumbnail/macbook-pro-13-2022-m2-8gb-256gb-ssd-space-gray-315286737.jpeg",
-      "priceRaw": "14 790 Kč",
-      "priceCzk": 14790,
-      "currency": "CZK",
-      "location": "Praha",
-      "id": "aukro:7144850457",
-      "chip": "A2338_UNKNOWN",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {
-        "ram": "8 GB",
-        "ssd": "256 GB"
-      },
-      "relevanceScore": 53,
-      "firstSeenAt": "2026-12-29T17:35:46.384Z",
-      "lastSeenAt": "2026-12-29T17:35:46.384Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos",
@@ -1075,7 +713,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos",
@@ -1104,7 +742,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -1133,7 +771,7 @@
       },
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "ifixit",
@@ -1158,34 +796,7 @@
       "specs": {},
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
-    },
-    {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
-      "externalId": "3589104388",
-      "title": "MacBook Pro 13\" M2 (2022) mit Touch Bar – 512 GB",
-      "description": "Direkt kaufen · Versand möglich",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/macbook-pro-13-m2-2022-mit-touch-bar-512-gb/3589104388-278-2136",
-      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/4e/4e0c38b8-17a7-4b47-a031-b0fa015aa6be?rule=$_2.AUTO",
-      "priceRaw": "675 € VB",
-      "location": "DE · 47226 Rheinhausen",
-      "priceCzk": 17010,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3589104388",
-      "chip": "M2",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {
-        "ssd": "512 GB"
-      },
-      "relevanceScore": 47,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -1213,7 +824,7 @@
       },
       "relevanceScore": 31,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos",
@@ -1239,7 +850,7 @@
       },
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "ifixit",
@@ -1262,7 +873,7 @@
       "specs": {},
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "ifixit",
@@ -1285,30 +896,7 @@
       "specs": {},
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
-    },
-    {
-      "source": "aukro",
-      "sourceLabel": "Aukro.cz",
-      "sourceType": "marketplace",
-      "externalId": "7111965679",
-      "title": "Klávesnice pro notebook Apple MacBook Pro 13 A2338 (malý enter)",
-      "description": "Stav: Nové · Kup teď · Prodejce: Battery-shop",
-      "url": "https://aukro.cz/klavesnice-pro-notebook-apple-macbook-pro-13-a2338-maly-enter-7111965679",
-      "imageUrl": "https://cdn.aukro.cz/images/sk1771708574124/thumbnail/klavesnice-pro-notebook-apple-macbook-pro-13-a2338-maly-enter-260599778.jpeg",
-      "priceRaw": "629 Kč",
-      "priceCzk": 629,
-      "currency": "CZK",
-      "location": "Trutnov",
-      "id": "aukro:7111965679",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T17:35:46.384Z",
-      "lastSeenAt": "2026-12-29T17:35:46.384Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos",
@@ -1337,7 +925,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -1366,7 +954,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -1395,7 +983,7 @@
       },
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -1421,7 +1009,7 @@
       "specs": {},
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "bazos_sk",
@@ -1447,7 +1035,7 @@
       "specs": {},
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     },
     {
       "source": "ifixit",
@@ -1472,7 +1060,7 @@
       "specs": {},
       "relevanceScore": 0,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T17:27:24.339Z"
+      "lastSeenAt": "2026-12-29T17:48:26.937Z"
     }
   ],
   "seenIds": [

@@ -10,7 +10,7 @@
     },
     {
       "email": "radko.jirousek@gmail.com",
-      "welcomed": false,
+      "welcomed": true,
       "notifyNew": true,
       "notifyRemoved": true,
       "notifyDaily": true,

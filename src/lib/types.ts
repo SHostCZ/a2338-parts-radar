@@ -1,5 +1,6 @@
 export type SourceId =
   | "bazos"
+  | "bazos_sk"
   | "sbazar"
   | "aukro"
   | "ebay_de"

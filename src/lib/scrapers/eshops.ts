@@ -33,40 +33,57 @@ interface ShopifySuggestResponse {
   };
 }
 
+interface IfixitApiResult {
+  title?: string;
+  display_title?: string;
+  url?: string;
+  summary?: string;
+  image?: { standard?: string; medium?: string; thumbnail?: string };
+  price?: number | string;
+  dataType?: string;
+  itemcode?: string;
+}
+
+interface IfixitApiResponse {
+  results?: IfixitApiResult[];
+}
+
 /**
- * Scrapes iFixit EU Store (Shopify storefront JSON suggest endpoint).
+ * Scrapes iFixit official public JSON API 2.0 for A2338 / MacBook Pro 13 M2 spare parts.
  */
 export async function scrapeIfixit(): Promise<RawListing[]> {
-  const queries = ["A2338 M2", "MacBook Pro 13 M2", "820-02773"];
+  const queries = ["A2338", "MacBook Pro 13 M2", "820-02773"];
   const all = new Map<string, RawListing>();
 
   const settled = await Promise.allSettled(
     queries.map(async (q) => {
-      const url = `https://store.ifixit.de/search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product&resources[limit]=15`;
-      const json = await fetchJson<ShopifySuggestResponse>(url);
-      const products = json.resources?.results?.products ?? [];
-      return products.map<RawListing>((p) => {
-        const priceRaw = p.price ? `€${p.price}` : "Neuvedeno";
-        const { priceCzk, currency } = parsePrice(priceRaw, "EUR");
-        const itemUrl = p.url
-          ? p.url.startsWith("http")
-            ? p.url
-            : `https://store.ifixit.de${p.url}`
-          : IFIXIT_SEARCH_URL;
+      const url = `https://www.ifixit.com/api/2.0/search/${encodeURIComponent(q)}?filter=product&limit=25`;
+      const json = await fetchJson<IfixitApiResponse>(url);
+      const products = json.results ?? [];
+      return products.map<RawListing>((p, idx) => {
+        const title = cleanWhitespace(p.display_title ?? p.title ?? "");
+        const rawPrice =
+          typeof p.price === "number"
+            ? `$${p.price}`
+            : typeof p.price === "string" && p.price.trim()
+              ? p.price
+              : "Viz e-shop";
+        const { priceCzk, currency } = parsePrice(rawPrice, "USD");
+        const itemUrl = p.url || IFIXIT_SEARCH_URL;
 
         return {
           source: "ifixit",
-          sourceLabel: "iFixit EU",
+          sourceLabel: "iFixit",
           sourceType: "eshop",
-          externalId: String(p.id),
-          title: cleanWhitespace(p.title ?? ""),
-          description: cleanWhitespace((p.body ?? "").replace(/<[^>]+>/g, " ")).slice(0, 260),
+          externalId: p.itemcode || itemUrl.split("/").pop() || `${q}-${idx}`,
+          title,
+          description: cleanWhitespace(p.summary ?? "Originální náhradní díl iFixit"),
           url: itemUrl,
-          imageUrl: p.image || undefined,
-          priceRaw,
+          imageUrl: p.image?.standard || p.image?.medium || p.image?.thumbnail,
+          priceRaw: rawPrice,
           priceCzk,
           currency,
-          location: "EU sklad (iFixit)",
+          location: "iFixit (EU / doručuje do ČR)",
         };
       });
     })

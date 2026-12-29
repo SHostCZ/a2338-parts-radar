@@ -8,7 +8,12 @@ import type {
   SourceType,
 } from "../types";
 import { AUKRO_SEARCH_URL, scrapeAukro } from "./aukro";
-import { BAZOS_SEARCH_URL, scrapeBazos } from "./bazos";
+import {
+  BAZOS_SEARCH_URL,
+  BAZOS_SK_SEARCH_URL,
+  scrapeBazos,
+  scrapeBazosSk,
+} from "./bazos";
 import {
   EBAY_COM_SEARCH_URL,
   EBAY_DE_SEARCH_URL,
@@ -48,6 +53,13 @@ const SCRAPERS: ScraperDefinition[] = [
     type: "bazar",
     searchUrl: BAZOS_SEARCH_URL,
     run: scrapeBazos,
+  },
+  {
+    source: "bazos_sk",
+    label: "Bazoš.sk",
+    type: "bazar",
+    searchUrl: BAZOS_SK_SEARCH_URL,
+    run: scrapeBazosSk,
   },
   {
     source: "sbazar",

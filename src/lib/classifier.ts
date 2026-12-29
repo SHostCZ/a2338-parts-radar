@@ -173,7 +173,7 @@ export function isRelevantListing(raw: RawListing): boolean {
     /macbook\s*pro/.test(combined) &&
     (/\b13\b/.test(combined) || combined.includes('13"')) &&
     BROKEN_MACBOOK_PATTERNS.some((re) => re.test(combined)) &&
-    !/\b(2012|2013|2014|2015|2016|2017|2018|2019|intel|i5|i7|a1502|a1706|a1708|a1989|a2159|a2251|a2289)\b/.test(
+    !/\b(2009|2010|2011|2012|2013|2014|2015|2016|2017|2018|2019|intel|i5|i7|a1278|a1398|a1425|a1502|a1706|a1708|a1989|a2159|a2251|a2289)\b/.test(
       combined
     );
 

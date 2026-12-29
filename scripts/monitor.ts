@@ -28,6 +28,7 @@ interface SubscriberEntry {
   notifyNew: boolean;
   notifyRemoved: boolean;
   notifyDaily: boolean;
+  onlyBrokenAndBoards?: boolean;
   includeM1?: boolean;
   maxPriceCzk?: number | null;
 }
@@ -65,7 +66,9 @@ async function loadSubscribers(): Promise<SubscribersFile> {
             notifyNew: true,
             notifyRemoved: true,
             notifyDaily: true,
+            onlyBrokenAndBoards: false,
             includeM1: false,
+            maxPriceCzk: null,
           },
         ]
       : [],
@@ -91,9 +94,21 @@ function getPragueDateAndHour(): { dateStr: string; hour: number } {
 
 function matchesNotificationCriteria(
   item: Listing,
-  opts: { includeM1: boolean; maxPriceCzk: number | null }
+  opts: {
+    includeM1: boolean;
+    maxPriceCzk: number | null;
+    onlyBrokenAndBoards: boolean;
+  }
 ): boolean {
   if (!opts.includeM1 && item.chip === "M1") return false;
+
+  if (opts.onlyBrokenAndBoards) {
+    const isBrokenOrBoard =
+      item.category === "broken_macbook" ||
+      item.category === "logic_board" ||
+      item.category === "donor_parts";
+    if (!isBrokenOrBoard) return false;
+  }
 
   if (
     opts.maxPriceCzk &&
@@ -339,6 +354,7 @@ async function main() {
           matchesNotificationCriteria(item, {
             includeM1: Boolean(sub.includeM1),
             maxPriceCzk: sub.maxPriceCzk ?? null,
+            onlyBrokenAndBoards: Boolean(sub.onlyBrokenAndBoards),
           })
         )
         .slice(0, 30);
@@ -357,14 +373,22 @@ async function main() {
     }
   }
 
-  // 3. Detect DISAPPEARED listings (only for sources that succeeded right now!)
+  // 3. Detect DISAPPEARED listings (only for sources that succeeded right now, ignoring old iFixit articles)
   const currentIds = new Set(snapshot.listings.map((l) => l.id));
   const healthySources = new Set(
     snapshot.sources.filter((s) => s.ok).map((s) => s.source)
   );
-  const disappearedListings = (previous?.listings ?? []).filter(
-    (old) => !currentIds.has(old.id) && healthySources.has(old.source)
-  );
+  const disappearedListings = (previous?.listings ?? []).filter((old) => {
+    if (currentIds.has(old.id) || !healthySources.has(old.source)) return false;
+    if (
+      old.source === "ifixit" &&
+      !old.url.includes("/Item/") &&
+      !old.url.includes("/products/")
+    ) {
+      return false;
+    }
+    return true;
+  });
 
   console.log(`[monitor] Zmizelé nabídky z funkčních zdrojů: ${disappearedListings.length}`);
 
@@ -376,6 +400,7 @@ async function main() {
           matchesNotificationCriteria(item, {
             includeM1: Boolean(sub.includeM1),
             maxPriceCzk: sub.maxPriceCzk ?? null,
+            onlyBrokenAndBoards: Boolean(sub.onlyBrokenAndBoards),
           })
         )
         .slice(0, 20);
@@ -430,6 +455,7 @@ async function main() {
         matchesNotificationCriteria(item, {
           includeM1: Boolean(sub.includeM1),
           maxPriceCzk: sub.maxPriceCzk ?? null,
+          onlyBrokenAndBoards: Boolean(sub.onlyBrokenAndBoards),
         })
       );
 

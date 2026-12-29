@@ -59,7 +59,15 @@ export async function scrapeIfixit(): Promise<RawListing[]> {
     queries.map(async (q) => {
       const url = `https://www.ifixit.com/api/2.0/search/${encodeURIComponent(q)}?filter=product&limit=25`;
       const json = await fetchJson<IfixitApiResponse>(url);
-      const products = json.results ?? [];
+      const products = (json.results ?? []).filter((p) => {
+        const itemUrl = p.url ?? "";
+        // Strictly keep only actual iFixit spare part product pages, never Guides, Answers, News, or Device wikis
+        return (
+          itemUrl.includes("/Item/") ||
+          itemUrl.includes("/products/") ||
+          p.dataType === "product"
+        );
+      });
       return products.map<RawListing>((p, idx) => {
         const title = cleanWhitespace(p.display_title ?? p.title ?? "");
         const rawPrice =

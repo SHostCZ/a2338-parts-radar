@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   Cloud,
   Cpu,
-  Download,
   ExternalLink,
   EyeOff,
   Heart,
@@ -17,11 +16,10 @@ import {
   RefreshCw,
   Search,
   StickyNote,
-  Upload,
   User as UserIcon,
-  X,
 } from "lucide-react";
 import AuthModal from "@/components/AuthModal";
+import EmailSettingsModal from "@/components/EmailSettingsModal";
 import { EXTERNAL_PORTALS } from "@/lib/portals";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type {
@@ -123,8 +121,8 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showHiddenBanner, setShowHiddenBanner] = useState(false);
+  const [activeEmail, setActiveEmail] = useState<string>("");
   const didAutoScanRef = useRef(false);
-  const importInputRef = useRef<HTMLInputElement | null>(null);
   const noteTimersRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
   // Load localStorage state after mount (keeps SSR hydration clean)
@@ -353,7 +351,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          toEmail: user?.email ?? undefined,
+          toEmail: user?.email || activeEmail || undefined,
           addedItem: {
             title: item.title,
             url: item.url,
@@ -707,7 +705,7 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
               onClick={() => setShowSettingsModal(true)}
             >
               <Bell size={15} />
-              Návod
+              Nastavení e-mailu
             </button>
 
             <button
@@ -1217,80 +1215,15 @@ export default function RadarApp({ initialSnapshot }: RadarAppProps) {
         />
       )}
 
-      {/* Email & Backup Guide Modal */}
+      {/* Per-Email Settings Modal */}
       {showSettingsModal && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-settings-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowSettingsModal(false);
-          }}
-        >
-          <div className="modal-panel">
-            <div className="modal-header">
-              <h2 id="modal-settings-title">Jak propojit Supabase + e-mail hlídač</h2>
-              <button
-                type="button"
-                className="btn btn-icon"
-                onClick={() => setShowSettingsModal(false)}
-                aria-label="Zavřít"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            <div className="guide-step">
-              <strong>1. Supabase databáze (zdarma)</strong>
-              Na supabase.com založ projekt a v <em>SQL Editoru</em> spusť obsah souboru{" "}
-              <span className="code-chip">supabase/schema.sql</span>.
-            </div>
-
-            <div className="guide-step">
-              <strong>2. Proměnné na Vercelu (pro přihlášení v aplikaci)</strong>
-              Přidej <span className="code-chip">NEXT_PUBLIC_SUPABASE_URL</span> a{" "}
-              <span className="code-chip">NEXT_PUBLIC_SUPABASE_ANON_KEY</span>.
-            </div>
-
-            <div className="guide-step">
-              <strong>3. GitHub Secrets (pro hodinové e-maily i hlídání zmizelých oblíbených)</strong>
-              Přidej <span className="code-chip">SUPABASE_URL</span>,{" "}
-              <span className="code-chip">SUPABASE_SERVICE_ROLE_KEY</span> a pro odesílání buď{" "}
-              <span className="code-chip">SMTP_USER</span> +{" "}
-              <span className="code-chip">SMTP_PASS</span> (Gmail App Password), nebo{" "}
-              <span className="code-chip">RESEND_API_KEY</span>.
-            </div>
-
-            <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--border-subtle)" }}>
-              <strong style={{ fontSize: "0.88rem" }}>Lokální záloha (JSON)</strong>
-              <div className="backup-row">
-                <button type="button" className="btn" onClick={exportUserData}>
-                  <Download size={14} />
-                  Exportovat JSON
-                </button>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => importInputRef.current?.click()}
-                >
-                  <Upload size={14} />
-                  Importovat JSON
-                </button>
-                <input
-                  ref={importInputRef}
-                  type="file"
-                  accept="application/json"
-                  style={{ display: "none" }}
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) importUserData(file);
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+        <EmailSettingsModal
+          initialEmail={user?.email || activeEmail || undefined}
+          onClose={() => setShowSettingsModal(false)}
+          onExportJson={exportUserData}
+          onImportJson={importUserData}
+          onActiveEmailChanged={(em) => setActiveEmail(em)}
+        />
       )}
     </div>
   );

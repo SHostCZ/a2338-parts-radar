@@ -123,3 +123,19 @@ export interface SavedFavoriteRecord {
   removed_at: string | null;
   removed_notified_at: string | null;
 }
+
+export interface SubscriberSettings {
+  email: string;
+  welcomed: boolean;
+  notifyNew: boolean;
+  notifyRemoved: boolean;
+  notifyDaily: boolean;
+  onlyBrokenAndBoards: boolean;
+  includeM1: boolean;
+  maxPriceCzk: number | null;
+}
+
+export interface SubscribersFile {
+  emails: SubscriberSettings[];
+  lastDailyDigestDate: string;
+}

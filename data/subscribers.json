@@ -6,7 +6,9 @@
       "notifyNew": true,
       "notifyRemoved": true,
       "notifyDaily": true,
-      "includeM1": false
+      "onlyBrokenAndBoards": false,
+      "includeM1": false,
+      "maxPriceCzk": null
     },
     {
       "email": "radko.jirousek@gmail.com",
@@ -14,7 +16,9 @@
       "notifyNew": true,
       "notifyRemoved": true,
       "notifyDaily": true,
-      "includeM1": false
+      "onlyBrokenAndBoards": false,
+      "includeM1": false,
+      "maxPriceCzk": null
     }
   ],
   "lastDailyDigestDate": "2026-12-29"

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T17:27:24.339Z",
+  "updatedAt": "2026-12-29T17:35:46.384Z",
   "sources": [
     {
       "source": "bazos",
@@ -32,10 +32,9 @@
       "source": "aukro",
       "label": "Aukro.cz",
       "type": "marketplace",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 6,
       "durationMs": 1132,
-      "error": "HTTP 403 Forbidden",
       "searchUrl": "https://aukro.cz/vysledky-vyhledavani?text=A2338"
     },
     {
@@ -140,6 +139,32 @@
       "relevanceScore": 97,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
       "lastSeenAt": "2026-12-29T17:27:24.339Z"
+    },
+    {
+      "source": "aukro",
+      "sourceLabel": "Aukro.cz",
+      "sourceType": "marketplace",
+      "externalId": "7146716238",
+      "title": "MacBook Pro 13\" M2 CZ 2022 Vesmírně šedý (Nefunkční / na díly)",
+      "description": "Stav: Nefunkční / na díly · Aukce (Žádný příhoz) · Prodejce: Alza_prodej · Končí za 6 dní",
+      "url": "https://aukro.cz/macbook-macbook-pro-13-m2-cz-2022-vesmirne-sedy-7146716238",
+      "imageUrl": "https://cdn.aukro.cz/images/sk1798454451158/thumbnail/macbook-macbook-pro-13-m2-cz-2022-vesmirne-sedy-320210094.jpeg",
+      "priceRaw": "4 239 Kč",
+      "priceCzk": 4239,
+      "currency": "CZK",
+      "location": "Pobočky Alza.cz",
+      "postedAt": "Aukce (končí za 6 dní)",
+      "id": "aukro:7146716238",
+      "chip": "M2",
+      "category": "broken_macbook",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed"
+      ],
+      "specs": {},
+      "relevanceScore": 91,
+      "firstSeenAt": "2026-12-29T17:35:46.384Z",
+      "lastSeenAt": "2026-12-29T17:35:46.384Z"
     },
     {
       "source": "bazos_sk",
@@ -510,6 +535,59 @@
       "lastSeenAt": "2026-12-29T17:27:24.339Z"
     },
     {
+      "source": "aukro",
+      "sourceLabel": "Aukro.cz",
+      "sourceType": "marketplace",
+      "externalId": "7140458650",
+      "title": "Apple MacBook Pro 13\" M2 (2022) Silver",
+      "description": "Stav: Použité · Kup teď · Prodejce: igurusk1",
+      "url": "https://aukro.cz/apple-macbook-pro-13-m2-2022-silver-8jadrove-cpu-10jadrove-7140458650",
+      "imageUrl": "https://cdn.aukro.cz/images/sk1793993192426/thumbnail/apple-macbook-pro-13-m2-2022-silver-8jadrove-cpu-10jadrove-306733163.jpeg",
+      "priceRaw": "19 241 Kč",
+      "priceCzk": 19241,
+      "currency": "CZK",
+      "location": "Košice",
+      "id": "aukro:7140458650",
+      "chip": "M2",
+      "category": "working_macbook",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed"
+      ],
+      "specs": {},
+      "relevanceScore": 73,
+      "firstSeenAt": "2026-12-29T17:35:46.384Z",
+      "lastSeenAt": "2026-12-29T17:35:46.384Z"
+    },
+    {
+      "source": "aukro",
+      "sourceLabel": "Aukro.cz",
+      "sourceType": "marketplace",
+      "externalId": "7138893805",
+      "title": "MacBook Pro 13\" M2 (2022) 8GB RAM, 512GB SSD, Silver",
+      "description": "Stav: Vynikající · Kup teď · Prodejce: igurusk1",
+      "url": "https://aukro.cz/macbook-pro-13-m2-2022-8gb-ram-512gb-ssd-silver-stav-vynikajici-7138893805",
+      "imageUrl": "https://cdn.aukro.cz/images/sk1792961431450/thumbnail/macbook-pro-13-m2-2022-8gb-ram-512gb-ssd-silver-stav-vynikajici-304202832.jpeg",
+      "priceRaw": "19 992 Kč",
+      "priceCzk": 19992,
+      "currency": "CZK",
+      "location": "Košice",
+      "id": "aukro:7138893805",
+      "chip": "M2",
+      "category": "working_macbook",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed"
+      ],
+      "specs": {
+        "ram": "8 GB",
+        "ssd": "512 GB"
+      },
+      "relevanceScore": 73,
+      "firstSeenAt": "2026-12-29T17:35:46.384Z",
+      "lastSeenAt": "2026-12-29T17:35:46.384Z"
+    },
+    {
       "source": "bazos",
       "sourceLabel": "Bazoš.cz",
       "sourceType": "bazar",
@@ -714,6 +792,55 @@
       "relevanceScore": 53,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
       "lastSeenAt": "2026-12-29T17:27:24.339Z"
+    },
+    {
+      "source": "aukro",
+      "sourceLabel": "Aukro.cz",
+      "sourceType": "marketplace",
+      "externalId": "7070754544",
+      "title": "Konektor USB-C A1989/A1990/A2141/A2159/A2251/A2289/A2338 pro MacBook",
+      "description": "Stav: Použité · Kup teď · Prodejce: james_flashpoint",
+      "url": "https://aukro.cz/konektor-usb-c-a1989-a1990-a2141-a2159-a2251-a2289-a2338-pro-macbook-7070754544",
+      "imageUrl": "https://cdn.aukro.cz/images/sk1726229054237/thumbnail/konektor-usb-c-a1989-a1990-a2141-a2159-a2251-a2289-a2338-pro-macbook-204781797.jpeg",
+      "priceRaw": "799 Kč",
+      "priceCzk": 799,
+      "currency": "CZK",
+      "location": "Praha 10",
+      "id": "aukro:7070754544",
+      "chip": "A2338_UNKNOWN",
+      "category": "working_macbook",
+      "warnings": [],
+      "positives": [],
+      "specs": {},
+      "relevanceScore": 53,
+      "firstSeenAt": "2026-12-29T17:35:46.384Z",
+      "lastSeenAt": "2026-12-29T17:35:46.384Z"
+    },
+    {
+      "source": "aukro",
+      "sourceLabel": "Aukro.cz",
+      "sourceType": "marketplace",
+      "externalId": "7144850457",
+      "title": "MacBook Pro 13\" 2022 / M2 / 8GB / 256GB SSD / Space Gray",
+      "description": "Stav: Použité · Kup teď · Prodejce: mac_point",
+      "url": "https://aukro.cz/macbook-pro-13-2022-m2-8gb-256gb-ssd-space-gray-7144850457",
+      "imageUrl": "https://cdn.aukro.cz/images/sk1796890230501/thumbnail/macbook-pro-13-2022-m2-8gb-256gb-ssd-space-gray-315286737.jpeg",
+      "priceRaw": "14 790 Kč",
+      "priceCzk": 14790,
+      "currency": "CZK",
+      "location": "Praha",
+      "id": "aukro:7144850457",
+      "chip": "A2338_UNKNOWN",
+      "category": "working_macbook",
+      "warnings": [],
+      "positives": [],
+      "specs": {
+        "ram": "8 GB",
+        "ssd": "256 GB"
+      },
+      "relevanceScore": 53,
+      "firstSeenAt": "2026-12-29T17:35:46.384Z",
+      "lastSeenAt": "2026-12-29T17:35:46.384Z"
     },
     {
       "source": "bazos",
@@ -926,6 +1053,29 @@
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
       "lastSeenAt": "2026-12-29T17:27:24.339Z"
+    },
+    {
+      "source": "aukro",
+      "sourceLabel": "Aukro.cz",
+      "sourceType": "marketplace",
+      "externalId": "7111965679",
+      "title": "Klávesnice pro notebook Apple MacBook Pro 13 A2338 (malý enter)",
+      "description": "Stav: Nové · Kup teď · Prodejce: Battery-shop",
+      "url": "https://aukro.cz/klavesnice-pro-notebook-apple-macbook-pro-13-a2338-maly-enter-7111965679",
+      "imageUrl": "https://cdn.aukro.cz/images/sk1771708574124/thumbnail/klavesnice-pro-notebook-apple-macbook-pro-13-a2338-maly-enter-260599778.jpeg",
+      "priceRaw": "629 Kč",
+      "priceCzk": 629,
+      "currency": "CZK",
+      "location": "Trutnov",
+      "id": "aukro:7111965679",
+      "chip": "A2338_UNKNOWN",
+      "category": "other_part",
+      "warnings": [],
+      "positives": [],
+      "specs": {},
+      "relevanceScore": 27,
+      "firstSeenAt": "2026-12-29T17:35:46.384Z",
+      "lastSeenAt": "2026-12-29T17:35:46.384Z"
     },
     {
       "source": "bazos",
@@ -1149,6 +1299,12 @@
     "ifixit:156443",
     "ifixit:156548",
     "ifixit:156540",
-    "bazos_sk:197020743"
+    "bazos_sk:197020743",
+    "aukro:7146716238",
+    "aukro:7111965679",
+    "aukro:7070754544",
+    "aukro:7144850457",
+    "aukro:7140458650",
+    "aukro:7138893805"
   ]
 }

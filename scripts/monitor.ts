@@ -447,6 +447,7 @@ async function main() {
   if (previous?.listings?.length) {
     const mergedMap = new Map(snapshot.listings.map((l) => [l.id, l]));
     for (const prevItem of previous.listings) {
+      if (prevItem.source === "ifixit" || prevItem.source === "appleparts") continue;
       if (!workingSources.has(prevItem.source) && !mergedMap.has(prevItem.id)) {
         mergedMap.set(prevItem.id, prevItem);
       }

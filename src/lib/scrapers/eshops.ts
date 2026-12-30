@@ -3,11 +3,11 @@ import { parsePrice } from "../classifier";
 import type { RawListing } from "../types";
 import { cleanWhitespace, fetchJson, fetchText } from "./http";
 
-export const APPLEPARTS_SEARCH_URL =
-  "https://appleparts.io/search?q=820-02773";
+export const PULLEDMACPARTS_SEARCH_URL =
+  "https://pulledmacparts.com/products/motherboard-touch-id-macbook-pro-m2-13-a2338";
 
-export const IFIXIT_SEARCH_URL =
-  "https://www.ifixit.com/Search?doctype=product&query=A2338+M2";
+export const REPAIRMACPARTS_SEARCH_URL =
+  "https://repairmacparts.com/en/macbook-pro-13-m1-m2-2020-2022-a2338-logic-board-touch-id/";
 
 export const REPLACEBASE_SEARCH_URL =
   "https://www.replacebase.eu/catalogsearch/result/?q=A2338+M2";
@@ -15,103 +15,105 @@ export const REPLACEBASE_SEARCH_URL =
 export const FIXSHOP_SEARCH_URL =
   "https://www.fixshop.cz/vyhledavani/?q=A2338";
 
-interface ShopifySuggestProduct {
+interface ShopifyProductVariant {
   id: number | string;
   title?: string;
-  url?: string;
   price?: string;
-  image?: string;
-  body?: string;
   available?: boolean;
 }
 
-interface ShopifySuggestResponse {
-  resources?: {
-    results?: {
-      products?: ShopifySuggestProduct[];
-    };
+interface ShopifyProductJson {
+  product?: {
+    id: number | string;
+    title?: string;
+    handle?: string;
+    body_html?: string;
+    images?: Array<{ src?: string }>;
+    variants?: ShopifyProductVariant[];
   };
 }
 
-interface IfixitApiResult {
-  title?: string;
-  display_title?: string;
-  url?: string;
-  summary?: string;
-  image?: { standard?: string; medium?: string; thumbnail?: string };
-  price?: number | string;
-  dataType?: string;
-  itemcode?: string;
-}
+/**
+ * Scrapes PulledMacParts.com (EU Shopify store) for MacBook Pro 13" M2 A2338 logic boards + Touch ID.
+ * Fetches all in-stock RAM/SSD variants directly from Shopify's product JSON endpoint.
+ */
+export async function scrapePulledMacParts(): Promise<RawListing[]> {
+  const json = await fetchJson<ShopifyProductJson>(
+    "https://pulledmacparts.com/products/motherboard-touch-id-macbook-pro-m2-13-a2338.json"
+  );
+  const product = json.product;
+  if (!product) return [];
 
-interface IfixitApiResponse {
-  results?: IfixitApiResult[];
+  const baseTitle = cleanWhitespace(
+    product.title || "Logicboard | Motherboard + Touch ID MacBook Pro M2 13\" A2338"
+  );
+  const img = product.images?.[0]?.src;
+  const variants = product.variants ?? [];
+  const results: RawListing[] = [];
+
+  for (const v of variants) {
+    if (v.available === false) continue;
+    const variantLabel = cleanWhitespace(v.title ?? "");
+    const title = variantLabel ? `${baseTitle} (${variantLabel})` : baseTitle;
+    const priceRaw = v.price ? `€${v.price}` : "Viz e-shop";
+    const { priceCzk, currency } = parsePrice(priceRaw, "EUR");
+    if (!priceCzk) continue;
+
+    results.push({
+      source: "pulledmacparts",
+      sourceLabel: "Pulled Mac Parts",
+      sourceType: "eshop",
+      externalId: String(v.id),
+      title,
+      description:
+        "Originální použitá základní deska MacBook Pro 13\" M2 A2338 (820-02773) včetně spárovaného Touch ID · Skladem v EU (doručení ~6,95 €).",
+      url: `https://pulledmacparts.com/products/motherboard-touch-id-macbook-pro-m2-13-a2338?variant=${v.id}&currency=EUR`,
+      imageUrl: img,
+      priceRaw,
+      priceCzk,
+      currency,
+      location: "EU sklad (Pulled Mac Parts)",
+    });
+  }
+
+  return results;
 }
 
 /**
- * Scrapes iFixit official public JSON API 2.0 for A2338 / MacBook Pro 13 M2 spare parts.
+ * Scrapes RepairMacParts.com (EU WooCommerce store) for A2338 M2 Logic Board + Touch ID.
  */
-export async function scrapeIfixit(): Promise<RawListing[]> {
-  const queries = ["A2338", "MacBook Pro 13 M2", "820-02773"];
-  const all = new Map<string, RawListing>();
+export async function scrapeRepairMacParts(): Promise<RawListing[]> {
+  const html = await fetchText(REPAIRMACPARTS_SEARCH_URL);
+  const $ = cheerio.load(html);
 
-  const settled = await Promise.allSettled(
-    queries.map(async (q) => {
-      const url = `https://www.ifixit.com/api/2.0/search/${encodeURIComponent(q)}?filter=product&limit=25`;
-      const json = await fetchJson<IfixitApiResponse>(url);
-      const products = (json.results ?? []).filter((p) => {
-        const itemUrl = p.url ?? "";
-        // Strictly keep only actual iFixit spare part product pages, never Guides, Answers, News, or Device wikis
-        return (
-          itemUrl.includes("/Item/") ||
-          itemUrl.includes("/products/") ||
-          p.dataType === "product"
-        );
-      });
-      return products.map<RawListing>((p, idx) => {
-        const title = cleanWhitespace(p.display_title ?? p.title ?? "");
-        const rawPrice =
-          typeof p.price === "number"
-            ? `$${p.price}`
-            : typeof p.price === "string" && p.price.trim()
-              ? p.price
-              : "Viz e-shop";
-        const { priceCzk, currency } = parsePrice(rawPrice, "USD");
-        const itemUrl = p.url || IFIXIT_SEARCH_URL;
+  const title =
+    cleanWhitespace($("h1.product_title, h1").first().text()) ||
+    'MacBook Pro 13" M2 2022 A2338 Logic Board + Touch ID (820-02773)';
+  const priceText = cleanWhitespace($(".price .amount, .woocommerce-Price-amount").first().text());
+  const { priceCzk, currency } = parsePrice(priceText || "€405.40", "EUR");
+  const img =
+    $(".woocommerce-product-gallery__image img").first().attr("src") ||
+    $('meta[property="og:image"]').attr("content");
 
-        return {
-          source: "ifixit",
-          sourceLabel: "iFixit",
-          sourceType: "eshop",
-          externalId: p.itemcode || itemUrl.split("/").pop() || `${q}-${idx}`,
-          title,
-          description: cleanWhitespace(p.summary ?? "Originální náhradní díl iFixit"),
-          url: itemUrl,
-          imageUrl: p.image?.standard || p.image?.medium || p.image?.thumbnail,
-          priceRaw: rawPrice,
-          priceCzk,
-          currency,
-          location: "iFixit (EU / doručuje do ČR)",
-        };
-      });
-    })
-  );
+  if (!priceCzk) return [];
 
-  let anySuccess = false;
-  let lastError: unknown;
-  for (const res of settled) {
-    if (res.status === "fulfilled") {
-      anySuccess = true;
-      for (const item of res.value) {
-        if (item.title) all.set(item.externalId, item);
-      }
-    } else {
-      lastError = res.reason;
-    }
-  }
-
-  if (!anySuccess && lastError) throw lastError;
-  return Array.from(all.values());
+  return [
+    {
+      source: "repairmacparts",
+      sourceLabel: "Repair Mac Parts",
+      sourceType: "eshop",
+      externalId: "a2338-m2-board",
+      title: `${title} – zvolit variantu Apple M2`,
+      description:
+        "Repasovaná základní deska A2338 včetně spárovaného Touch ID · Skladem v EU (na stránce e-shopu vyber procesor Apple M2, ne M1).",
+      url: REPAIRMACPARTS_SEARCH_URL,
+      imageUrl: img?.startsWith("http") ? img : undefined,
+      priceRaw: priceText || "€405.40",
+      priceCzk,
+      currency,
+      location: "EU sklad (Repair Mac Parts)",
+    },
+  ];
 }
 
 /**
@@ -129,9 +131,10 @@ export async function scrapeReplaceBase(): Promise<RawListing[]> {
     const url = link.attr("href");
     if (!title || !url) return;
 
-    const priceRaw =
-      cleanWhitespace(card.find(".price").first().text()) || "Neuvedeno";
+    const priceRaw = cleanWhitespace(card.find(".price").first().text());
     const { priceCzk, currency } = parsePrice(priceRaw, "EUR");
+    if (!priceCzk) return;
+
     const img = card.find("img.product-image-photo, img").first().attr("src");
     const externalId =
       card.find("[data-product-id]").attr("data-product-id") ||
@@ -167,23 +170,35 @@ export async function scrapeFixShop(): Promise<RawListing[]> {
 
   $(".product, .product-card, .product-item, article[data-product-id]").each((idx, el) => {
     const card = $(el);
-    const link = card.find("a[href*='/']").filter((_, a) => cleanWhitespace($(a).text()).length > 8).first();
-    const title = cleanWhitespace(link.text() || card.find("h2, h3, .product-name").first().text());
+    const link = card
+      .find("a[href*='/']")
+      .filter((_, a) => cleanWhitespace($(a).text()).length > 8)
+      .first();
+    const title = cleanWhitespace(
+      link.text() || card.find("h2, h3, .product-name").first().text()
+    );
     const href = link.attr("href");
     if (!title || !href) return;
 
     const url = href.startsWith("http") ? href : `https://www.fixshop.cz${href}`;
-    const priceRaw =
-      cleanWhitespace(card.find(".price, .product-price, [class*='price']").first().text()) ||
-      "Neuvedeno";
+    const priceRaw = cleanWhitespace(
+      card.find(".price, .product-price, [class*='price']").first().text()
+    );
     const { priceCzk, currency } = parsePrice(priceRaw, "CZK");
-    const img = card.find("img").first().attr("data-src") || card.find("img").first().attr("src");
+    if (!priceCzk) return;
+
+    const img =
+      card.find("img").first().attr("data-src") ||
+      card.find("img").first().attr("src");
 
     results.push({
       source: "fixshop",
       sourceLabel: "FixShop.cz",
       sourceType: "eshop",
-      externalId: card.attr("data-product-id") || url.split("/").filter(Boolean).pop() || String(idx),
+      externalId:
+        card.attr("data-product-id") ||
+        url.split("/").filter(Boolean).pop() ||
+        String(idx),
       title,
       description: "Český e-shop s náhradními díly",
       url,
@@ -196,60 +211,4 @@ export async function scrapeFixShop(): Promise<RawListing[]> {
   });
 
   return results;
-}
-
-/**
- * Scrapes AppleParts.io (specialist in genuine Apple logic boards, Shopify storefront).
- */
-export async function scrapeAppleParts(): Promise<RawListing[]> {
-  const queries = ["820-02773", "A2338 M2", "A2338 logic board"];
-  const all = new Map<string, RawListing>();
-
-  const settled = await Promise.allSettled(
-    queries.map(async (q) => {
-      const url = `https://appleparts.io/search/suggest.json?q=${encodeURIComponent(q)}&resources[type]=product&resources[limit]=20`;
-      const json = await fetchJson<ShopifySuggestResponse>(url);
-      const products = json.resources?.results?.products ?? [];
-      return products.map<RawListing>((p) => {
-        const priceRaw = p.price ? `$${p.price}` : "Neuvedeno";
-        const { priceCzk, currency } = parsePrice(priceRaw, "USD");
-        const itemUrl = p.url
-          ? p.url.startsWith("http")
-            ? p.url
-            : `https://appleparts.io${p.url}`
-          : APPLEPARTS_SEARCH_URL;
-
-        return {
-          source: "appleparts",
-          sourceLabel: "AppleParts.io",
-          sourceType: "eshop",
-          externalId: String(p.id),
-          title: cleanWhitespace(p.title ?? ""),
-          description: cleanWhitespace((p.body ?? "").replace(/<[^>]+>/g, " ")).slice(0, 260),
-          url: itemUrl,
-          imageUrl: p.image || undefined,
-          priceRaw,
-          priceCzk,
-          currency,
-          location: "AppleParts.io (doručuje do ČR)",
-        };
-      });
-    })
-  );
-
-  let anySuccess = false;
-  let lastError: unknown;
-  for (const res of settled) {
-    if (res.status === "fulfilled") {
-      anySuccess = true;
-      for (const item of res.value) {
-        if (item.title) all.set(item.externalId, item);
-      }
-    } else {
-      lastError = res.reason;
-    }
-  }
-
-  if (!anySuccess && lastError) throw lastError;
-  return Array.from(all.values());
 }

@@ -23,13 +23,13 @@ import {
   scrapeEbayUk,
 } from "./ebay";
 import {
-  APPLEPARTS_SEARCH_URL,
   FIXSHOP_SEARCH_URL,
-  IFIXIT_SEARCH_URL,
+  PULLEDMACPARTS_SEARCH_URL,
+  REPAIRMACPARTS_SEARCH_URL,
   REPLACEBASE_SEARCH_URL,
-  scrapeAppleParts,
   scrapeFixShop,
-  scrapeIfixit,
+  scrapePulledMacParts,
+  scrapeRepairMacParts,
   scrapeReplaceBase,
 } from "./eshops";
 import {
@@ -104,18 +104,18 @@ const SCRAPERS: ScraperDefinition[] = [
     run: scrapeKleinanzeigen,
   },
   {
-    source: "appleparts",
-    label: "AppleParts.io",
+    source: "pulledmacparts",
+    label: "Pulled Mac Parts",
     type: "eshop",
-    searchUrl: APPLEPARTS_SEARCH_URL,
-    run: scrapeAppleParts,
+    searchUrl: PULLEDMACPARTS_SEARCH_URL,
+    run: scrapePulledMacParts,
   },
   {
-    source: "ifixit",
-    label: "iFixit EU",
+    source: "repairmacparts",
+    label: "Repair Mac Parts",
     type: "eshop",
-    searchUrl: IFIXIT_SEARCH_URL,
-    run: scrapeIfixit,
+    searchUrl: REPAIRMACPARTS_SEARCH_URL,
+    run: scrapeRepairMacParts,
   },
   {
     source: "replacebase",

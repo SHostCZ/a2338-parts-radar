@@ -16,7 +16,7 @@
       "notifyNew": true,
       "notifyRemoved": true,
       "notifyDaily": true,
-      "onlyBrokenAndBoards": false,
+      "onlyBrokenAndBoards": true,
       "includeM1": false,
       "maxPriceCzk": null
     }

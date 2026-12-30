@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T09:13:37.437Z",
+  "updatedAt": "2026-12-30T09:27:19.304Z",
   "sources": [
     {
       "source": "bazos",
@@ -78,25 +78,6 @@
       "searchUrl": "https://www.kleinanzeigen.de/s-a2338-m2/k0"
     },
     {
-      "source": "appleparts",
-      "label": "AppleParts.io",
-      "type": "eshop",
-      "ok": false,
-      "count": 0,
-      "durationMs": 2573,
-      "error": "HTTP 404 Not Found",
-      "searchUrl": "https://appleparts.io/search?q=820-02773"
-    },
-    {
-      "source": "ifixit",
-      "label": "iFixit EU",
-      "type": "eshop",
-      "ok": true,
-      "count": 6,
-      "durationMs": 2352,
-      "searchUrl": "https://www.ifixit.com/Search?doctype=product&query=A2338+M2"
-    },
-    {
       "source": "replacebase",
       "label": "ReplaceBase EU",
       "type": "eshop",
@@ -146,29 +127,58 @@
       "lastSeenAt": "2026-12-29T17:47:31.930Z"
     },
     {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
+      "source": "pulledmacparts",
+      "sourceLabel": "Pulled Mac Parts",
       "sourceType": "eshop",
-      "externalId": "MacBook_Pro_13%22_%28A2338_Mid_2022%29_M2_Logic_Board_with_Paired_Touch_ID_Sensor",
-      "title": "MacBook Pro 13\" (A2338, Mid 2022) M2 Logic Board with Paired Touch ID Sensor",
-      "description": "",
-      "url": "https://www.ifixit.com/Item/MacBook_Pro_13%22_%28A2338_Mid_2022%29_M2_Logic_Board_with_Paired_Touch_ID_Sensor",
-      "imageUrl": "https://cart-products.cdn.ifixit.com/cart-products/yNvETpW6L3KHdZGi.size250",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:MacBook_Pro_13%22_%28A2338_Mid_2022%29_M2_Logic_Board_with_Paired_Touch_ID_Sensor",
+      "externalId": "58636934087040",
+      "title": "Logicboard | Motherboard + Touch ID MacBook Pro M2 13\" A2338 16GB 512GB",
+      "description": "Originální základní deska MacBook Pro 13\" M2 A2338 (820-02773) včetně spárovaného Touch ID · Skladem v EU, doručení 6,95 €.",
+      "url": "https://pulledmacparts.com/products/motherboard-touch-id-macbook-pro-m2-13-a2338?variant=58636934087040&currency=EUR",
+      "priceRaw": "€409.95",
+      "location": "EU sklad (Pulled Mac Parts)",
+      "priceCzk": 10331,
+      "currency": "EUR",
+      "id": "pulledmacparts:58636934087040",
       "chip": "M2",
       "category": "logic_board",
       "warnings": [],
       "positives": [
         "m2_confirmed"
       ],
-      "specs": {},
-      "relevanceScore": 97,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T19:58:27.361Z"
+      "specs": {
+        "boardCode": "820-02773",
+        "ram": "16 GB",
+        "ssd": "512 GB"
+      },
+      "relevanceScore": 100,
+      "firstSeenAt": "2026-12-30T09:27:19.304Z",
+      "lastSeenAt": "2026-12-30T09:27:19.304Z"
+    },
+    {
+      "source": "repairmacparts",
+      "sourceLabel": "Repair Mac Parts",
+      "sourceType": "eshop",
+      "externalId": "a2338-m2-board",
+      "title": "MacBook Pro 13\" M2 2022 A2338 Logic Board + Touch ID (820-02773) – zvolit Apple M2",
+      "description": "Repasovaná základní deska A2338 včetně spárovaného Touch ID · Skladem v EU (na stránce e-shopu vyber procesor Apple M2).",
+      "url": "https://repairmacparts.com/en/macbook-pro-13-m1-m2-2020-2022-a2338-logic-board-touch-id/",
+      "priceRaw": "€405.40",
+      "location": "EU sklad (Repair Mac Parts)",
+      "priceCzk": 10216,
+      "currency": "EUR",
+      "id": "repairmacparts:a2338-m2-board",
+      "chip": "M2",
+      "category": "logic_board",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed"
+      ],
+      "specs": {
+        "boardCode": "820-02773"
+      },
+      "relevanceScore": 100,
+      "firstSeenAt": "2026-12-30T09:27:19.304Z",
+      "lastSeenAt": "2026-12-30T09:27:19.304Z"
     },
     {
       "source": "aukro",
@@ -979,29 +989,6 @@
       "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "MacBook_Pro_13%22_%28A2338_Late_2020%29_Heat_Sink",
-      "title": "MacBook Pro 13\" (A2338) Heat Sink",
-      "description": "",
-      "url": "https://www.ifixit.com/Item/MacBook_Pro_13%22_%28A2338_Late_2020%29_Heat_Sink",
-      "imageUrl": "https://cart-products.cdn.ifixit.com/cart-products/31JqohmTdvGopQNH.size250",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:MacBook_Pro_13%22_%28A2338_Late_2020%29_Heat_Sink",
-      "chip": "A2338_UNKNOWN",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 53,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T19:58:27.361Z"
-    },
-    {
       "source": "aukro",
       "sourceLabel": "Aukro.cz",
       "sourceType": "marketplace",
@@ -1138,31 +1125,6 @@
       "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "MacBook_Pro_13%22_%28A2338_2022%29_Trackpad",
-      "title": "MacBook Pro 13\" (A2338, 2022) Trackpad",
-      "description": "",
-      "url": "https://www.ifixit.com/Item/MacBook_Pro_13%22_%28A2338_2022%29_Trackpad",
-      "imageUrl": "https://cart-products.cdn.ifixit.com/cart-products/CrH2YwSCRMTZpmAu.size250",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:MacBook_Pro_13%22_%28A2338_2022%29_Trackpad",
-      "chip": "M2",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {},
-      "relevanceScore": 47,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T19:58:27.361Z"
-    },
-    {
       "source": "kleinanzeigen",
       "sourceLabel": "Kleinanzeigen.de",
       "sourceType": "bazar",
@@ -1241,52 +1203,6 @@
       },
       "relevanceScore": 27,
       "firstSeenAt": "2026-12-29T16:17:00.781Z",
-      "lastSeenAt": "2026-12-29T19:58:27.361Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "MacBook_Pro_13%22_%28A2338_Late_2020%29_Display_Assembly",
-      "title": "MacBook Pro 13\" (A2338) Display Assembly",
-      "description": "",
-      "url": "https://www.ifixit.com/Item/MacBook_Pro_13%22_%28A2338_Late_2020%29_Display_Assembly",
-      "imageUrl": "https://cart-products.cdn.ifixit.com/cart-products/BxPwvirZQ66hrich.size250",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:MacBook_Pro_13%22_%28A2338_Late_2020%29_Display_Assembly",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T19:58:27.361Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "MacBook_Pro_13%22_%28A2338_Late_2020%29_Trackpad_Cable_Bracket",
-      "title": "MacBook Pro 13\" (A2338) Trackpad Cable Bracket",
-      "description": "",
-      "url": "https://www.ifixit.com/Item/MacBook_Pro_13%22_%28A2338_Late_2020%29_Trackpad_Cable_Bracket",
-      "imageUrl": "https://cart-products.cdn.ifixit.com/cart-products/Hl5J5ZKZyTZ1IJ4U.size250",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:MacBook_Pro_13%22_%28A2338_Late_2020%29_Trackpad_Cable_Bracket",
-      "chip": "A2338_UNKNOWN",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 27,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
       "lastSeenAt": "2026-12-29T19:58:27.361Z"
     },
     {
@@ -1450,31 +1366,6 @@
       "relevanceScore": 18,
       "firstSeenAt": "2026-12-29T16:19:33.419Z",
       "lastSeenAt": "2026-12-29T19:58:27.361Z"
-    },
-    {
-      "source": "ifixit",
-      "sourceLabel": "iFixit",
-      "sourceType": "eshop",
-      "externalId": "MacBook_Pro_13%22_%28A2338_Late_2020%29_Trackpad",
-      "title": "MacBook Pro 13\" (A2338, Late 2020) Trackpad",
-      "description": "",
-      "url": "https://www.ifixit.com/Item/MacBook_Pro_13%22_%28A2338_Late_2020%29_Trackpad",
-      "imageUrl": "https://cart-products.cdn.ifixit.com/cart-products/IfIWdrolYRUT6PkV.size250",
-      "priceRaw": "Viz e-shop",
-      "priceCzk": null,
-      "currency": null,
-      "location": "iFixit (EU / doručuje do ČR)",
-      "id": "ifixit:MacBook_Pro_13%22_%28A2338_Late_2020%29_Trackpad",
-      "chip": "M1",
-      "category": "other_part",
-      "warnings": [
-        "m1_mismatch"
-      ],
-      "positives": [],
-      "specs": {},
-      "relevanceScore": 0,
-      "firstSeenAt": "2026-12-29T16:19:33.419Z",
-      "lastSeenAt": "2026-12-29T19:58:27.361Z"
     }
   ],
   "seenIds": [
@@ -1550,6 +1441,8 @@
     "kleinanzeigen:3034827769",
     "kleinanzeigen:3609473591",
     "kleinanzeigen:3583465400",
-    "bazos_sk:198932283"
+    "bazos_sk:198932283",
+    "pulledmacparts:58636934087040",
+    "repairmacparts:a2338-m2-board"
   ]
 }

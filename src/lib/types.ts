@@ -7,6 +7,7 @@ export type SourceId =
   | "ebay_uk"
   | "ebay_com"
   | "kleinanzeigen"
+  | "marktplaats"
   | "pulledmacparts"
   | "repairmacparts"
   | "appleparts"

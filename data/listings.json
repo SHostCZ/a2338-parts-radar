@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T09:28:26.013Z",
+  "updatedAt": "2026-12-30T15:58:51.313Z",
   "sources": [
     {
       "source": "bazos",
@@ -310,6 +310,32 @@
       "relevanceScore": 91,
       "firstSeenAt": "2026-12-29T17:47:31.930Z",
       "lastSeenAt": "2026-12-29T17:47:31.930Z"
+    },
+    {
+      "source": "marktplaats",
+      "sourceLabel": "Marktplaats.nl",
+      "sourceType": "bazar",
+      "externalId": "m2481837856",
+      "title": "Apple MacBook Pro A2338 met beelddefect (vadný displej / na díly)",
+      "description": "Vadný displej a Touch Bar, 8GB / 256GB, A2338 – ověřit u prodejce M2 vs. M1 · Heerlen, NL",
+      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2481837856-apple-macbook-pro-a2338-met-beelddefect",
+      "imageUrl": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7c476e49-fe62-4575-b326-a5803dd40dcd?rule=ecg_mp_eps$_83",
+      "priceRaw": "€ 200,00",
+      "location": "NL · Heerlen",
+      "priceCzk": 5040,
+      "currency": "EUR",
+      "id": "marktplaats:m2481837856",
+      "chip": "A2338_UNKNOWN",
+      "category": "broken_macbook",
+      "warnings": [],
+      "positives": [],
+      "specs": {
+        "ram": "8 GB",
+        "ssd": "256 GB"
+      },
+      "relevanceScore": 83,
+      "firstSeenAt": "2026-12-30T15:58:51.313Z",
+      "lastSeenAt": "2026-12-30T15:58:51.313Z"
     },
     {
       "source": "bazos_sk",
@@ -1226,6 +1252,33 @@
       "lastSeenAt": "2026-12-29T17:47:31.930Z"
     },
     {
+      "source": "marktplaats",
+      "sourceLabel": "Marktplaats.nl",
+      "sourceType": "bazar",
+      "externalId": "m2482206781",
+      "title": "MacBook Pro 13\" M2 (2022) – vadná kamera, jinak funkční (broken/defect)",
+      "description": "MacBook Pro 13\" M2 2022 8GB, nefunkční vestavěná kamera, základní deska plně funkční · Delft, NL",
+      "url": "https://www.marktplaats.nl/v/computers-en-software/apple-macbooks/m2482206781-macbook-pro-13-inch-m2-2022",
+      "imageUrl": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/b3b7d745-03ac-4b91-9e97-be7127f92b54?rule=ecg_mp_eps$_83",
+      "priceRaw": "€ 399,99",
+      "location": "NL · Delft",
+      "priceCzk": 10080,
+      "currency": "EUR",
+      "id": "marktplaats:m2482206781",
+      "chip": "M2",
+      "category": "other_part",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed"
+      ],
+      "specs": {
+        "ram": "8 GB"
+      },
+      "relevanceScore": 47,
+      "firstSeenAt": "2026-12-30T15:58:51.313Z",
+      "lastSeenAt": "2026-12-30T15:58:51.313Z"
+    },
+    {
       "source": "bazos_sk",
       "sourceLabel": "Bazoš.sk",
       "sourceType": "bazar",
@@ -1519,6 +1572,8 @@
     "pulledmacparts:58636934087040",
     "repairmacparts:a2338-m2-board",
     "pulledmacparts:58636934054272",
-    "pulledmacparts:58636934119808"
+    "pulledmacparts:58636934119808",
+    "marktplaats:m2481837856",
+    "marktplaats:m2482206781"
   ]
 }

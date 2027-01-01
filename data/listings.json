@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T21:52:32.502Z",
+  "updatedAt": "2027-01-01T15:21:05.020Z",
   "sources": [
     {
       "source": "bazos",
@@ -232,6 +232,31 @@
       "lastSeenAt": "2026-12-29T17:47:31.930Z"
     },
     {
+      "source": "kleinanzeigen",
+      "sourceLabel": "Kleinanzeigen.de",
+      "sourceType": "bazar",
+      "externalId": "3576657308",
+      "title": "MacBook Pro 13 Zoll M2 2022 A2338 (internes Display defekt, extern OK)",
+      "description": "Defekt am Display (interní displej černý, přes externí monitor funguje – základní deska OK) · Versand möglich",
+      "url": "https://www.kleinanzeigen.de/s-anzeige/macbook-pro-13-zoll-m2-2022-a2338/3576657308-278-4321",
+      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/39/393de443-44bf-44a9-a79e-0dc710e08ad3?rule=$_2.AUTO",
+      "priceRaw": "550 €",
+      "location": "DE · 60528 Niederrad",
+      "priceCzk": 13860,
+      "currency": "EUR",
+      "id": "kleinanzeigen:3576657308",
+      "chip": "M2",
+      "category": "broken_macbook",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed"
+      ],
+      "specs": {},
+      "relevanceScore": 100,
+      "firstSeenAt": "2026-12-29T17:47:31.930Z",
+      "lastSeenAt": "2027-01-01T15:21:05.020Z"
+    },
+    {
       "source": "aukro",
       "sourceLabel": "Aukro.cz",
       "sourceType": "marketplace",
@@ -256,33 +281,6 @@
       "relevanceScore": 91,
       "firstSeenAt": "2026-12-29T17:35:46.384Z",
       "lastSeenAt": "2026-12-29T17:35:46.384Z"
-    },
-    {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
-      "externalId": "3610660666",
-      "title": "MacBook Pro 2022 M2 Chip mit defektem Akku (13\" A2338)",
-      "description": "Defekt: defekter Akku, 13\" M2 8GB RAM 2022",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/macbook-pro-2022-m2-chip-mit-defekten-akku/3610660666-278-1110",
-      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/73/732819d6-96f9-434a-aad9-6583feeb40ac?rule=$_2.AUTO",
-      "priceRaw": "400 € VB",
-      "location": "DE · 44137 Innenstadt-West",
-      "priceCzk": 10080,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3610660666",
-      "chip": "M2",
-      "category": "broken_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {
-        "ram": "8 GB"
-      },
-      "relevanceScore": 91,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
     },
     {
       "source": "kleinanzeigen",
@@ -785,31 +783,6 @@
       "source": "kleinanzeigen",
       "sourceLabel": "Kleinanzeigen.de",
       "sourceType": "bazar",
-      "externalId": "3576657308",
-      "title": "MacBook Pro 13 Zoll M2 2022 A2338",
-      "description": "Sehr gut · Versand möglich",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/macbook-pro-13-zoll-m2-2022-a2338/3576657308-278-4321",
-      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/39/393de443-44bf-44a9-a79e-0dc710e08ad3?rule=$_2.AUTO",
-      "priceRaw": "550 €",
-      "location": "DE · 60528 Niederrad",
-      "priceCzk": 13860,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3576657308",
-      "chip": "M2",
-      "category": "working_macbook",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {},
-      "relevanceScore": 73,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
-    },
-    {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
       "externalId": "3034827769",
       "title": "Apple MacBook Pro A2338 (13\") M2 8GB RAM 512GB SSD Space Gray",
       "description": "Gewerblicher Anbieter",
@@ -1198,33 +1171,6 @@
       "lastSeenAt": "2026-12-31T21:52:32.502Z"
     },
     {
-      "source": "kleinanzeigen",
-      "sourceLabel": "Kleinanzeigen.de",
-      "sourceType": "bazar",
-      "externalId": "3589104388",
-      "title": "MacBook Pro 13\" M2 (2022) mit Touch Bar – 512 GB",
-      "description": "Direkt kaufen · Versand möglich",
-      "url": "https://www.kleinanzeigen.de/s-anzeige/macbook-pro-13-m2-2022-mit-touch-bar-512-gb/3589104388-278-2136",
-      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/4e/4e0c38b8-17a7-4b47-a031-b0fa015aa6be?rule=$_2.AUTO",
-      "priceRaw": "675 € VB",
-      "location": "DE · 47226 Rheinhausen",
-      "priceCzk": 17010,
-      "currency": "EUR",
-      "id": "kleinanzeigen:3589104388",
-      "chip": "M2",
-      "category": "other_part",
-      "warnings": [],
-      "positives": [
-        "m2_confirmed"
-      ],
-      "specs": {
-        "ssd": "512 GB"
-      },
-      "relevanceScore": 47,
-      "firstSeenAt": "2026-12-29T17:47:31.930Z",
-      "lastSeenAt": "2026-12-29T17:47:31.930Z"
-    },
-    {
       "source": "marktplaats",
       "sourceLabel": "Marktplaats.nl",
       "sourceType": "bazar",
@@ -1250,6 +1196,35 @@
       "relevanceScore": 47,
       "firstSeenAt": "2026-12-30T15:58:51.313Z",
       "lastSeenAt": "2026-12-30T15:58:51.313Z"
+    },
+    {
+      "source": "kleinanzeigen",
+      "sourceLabel": "Kleinanzeigen.de",
+      "sourceType": "bazar",
+      "externalId": "3589104388",
+      "title": "MacBook Pro 13\" M2 (2022) mit Touch Bar – 512 GB (Wasserschaden / Defekt)",
+      "description": "POZOR: Wasserschaden (polité), nenabíjí · Ersatzteilspender",
+      "url": "https://www.kleinanzeigen.de/s-anzeige/macbook-pro-13-m2-2022-mit-touch-bar-512-gb/3589104388-278-2136",
+      "imageUrl": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/4e/4e0c38b8-17a7-4b47-a031-b0fa015aa6be?rule=$_2.AUTO",
+      "priceRaw": "675 € VB",
+      "location": "DE · 47226 Rheinhausen",
+      "priceCzk": 17010,
+      "currency": "EUR",
+      "id": "kleinanzeigen:3589104388",
+      "chip": "M2",
+      "category": "other_part",
+      "warnings": [
+        "liquid_damage"
+      ],
+      "positives": [
+        "m2_confirmed"
+      ],
+      "specs": {
+        "ssd": "512 GB"
+      },
+      "relevanceScore": 35,
+      "firstSeenAt": "2026-12-29T17:47:31.930Z",
+      "lastSeenAt": "2027-01-01T15:21:05.020Z"
     },
     {
       "source": "bazos_sk",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T15:21:05.020Z",
+  "updatedAt": "2027-01-02T14:28:08.916Z",
   "sources": [
     {
       "source": "bazos",
@@ -255,6 +255,174 @@
       "relevanceScore": 100,
       "firstSeenAt": "2026-12-29T17:47:31.930Z",
       "lastSeenAt": "2027-01-01T15:21:05.020Z"
+    },
+    {
+      "source": "avenuemac",
+      "sourceLabel": "AvenueMac (EU)",
+      "sourceType": "eshop",
+      "externalId": "a2338-m2-board",
+      "title": "LOGIC BOARD FOR MACBOOK PRO 13\" A2338 (2022 - M2, 820-02773)",
+      "description": "Evropský e-shop AvenueMac · výběr CPU 2022 M2, expresní EU doručení.",
+      "url": "https://www.avenue-mac.com/en/product-page/carte-m%C3%A8re-logic-board-pour-macbook-pro-13-a2338",
+      "imageUrl": "https://static.wixstatic.com/media/2358d1_90fdcad81af24d4794ea1d8791c36a8c~mv2.jpg/v1/fill/w_559,h_418,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2358d1_90fdcad81af24d4794ea1d8791c36a8c~mv2.jpg",
+      "priceRaw": "€339,90",
+      "location": "EU / Francie (AvenueMac)",
+      "priceCzk": 8565,
+      "currency": "EUR",
+      "id": "avenuemac:a2338-m2-board",
+      "chip": "M2",
+      "category": "logic_board",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed"
+      ],
+      "specs": {
+        "boardCode": "820-02773"
+      },
+      "relevanceScore": 100,
+      "firstSeenAt": "2027-01-02T14:28:08.916Z",
+      "lastSeenAt": "2027-01-02T14:28:08.916Z"
+    },
+    {
+      "source": "pulledmacparts",
+      "sourceLabel": "Pulled Mac Parts",
+      "sourceType": "eshop",
+      "externalId": "nl-moederbord-a2338-m2",
+      "title": "Logic board A2338 MacBook Pro M2 13\" + Touch ID (bez iCloudu)",
+      "description": "Originální deska 820-02773 + funkční spárované Touch ID, bez iCloud locku, připraveno k aktivaci.",
+      "url": "https://www.pulledmacparts.nl/products/moederbord-logic-board-touch-id-macbook-pro-m2-13-a2338",
+      "priceRaw": "€282,00",
+      "location": "EU / Nizozemsko (Pulled Mac Parts)",
+      "priceCzk": 7106,
+      "currency": "EUR",
+      "id": "pulledmacparts:nl-moederbord-a2338-m2",
+      "chip": "M2",
+      "category": "logic_board",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed",
+        "unlocked",
+        "tested_working"
+      ],
+      "specs": {
+        "boardCode": "820-02773"
+      },
+      "relevanceScore": 100,
+      "firstSeenAt": "2027-01-02T14:28:08.916Z",
+      "lastSeenAt": "2027-01-02T14:28:08.916Z"
+    },
+    {
+      "source": "ebay_de",
+      "sourceLabel": "eBay.de",
+      "sourceType": "marketplace",
+      "externalId": "358148338707",
+      "title": "A2338 2022 Logic Board MacBook Pro 13\" M2 | 8GB | 256GB SSD (820-02773-A)",
+      "description": "Pouze pro 2022 M2 A2338, funkční otestovaná základní deska z Německa (doručení 12,50 €).",
+      "url": "https://www.ebay.de/itm/358148338707",
+      "imageUrl": "https://i.ebayimg.com/00/s/ODAwWDY2NA==/z/-2sAAOSwP79Zvpdw/$_12.JPG",
+      "priceRaw": "Viz eBay.de",
+      "location": "DE (eBay.de)",
+      "priceCzk": null,
+      "currency": null,
+      "id": "ebay_de:358148338707",
+      "chip": "M2",
+      "category": "logic_board",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed",
+        "tested_working"
+      ],
+      "specs": {
+        "boardCode": "820-02773-A",
+        "ram": "8 GB",
+        "ssd": "256 GB"
+      },
+      "relevanceScore": 100,
+      "firstSeenAt": "2027-01-02T14:28:08.916Z",
+      "lastSeenAt": "2027-01-02T14:28:08.916Z"
+    },
+    {
+      "source": "ebay_com",
+      "sourceLabel": "eBay.com",
+      "sourceType": "marketplace",
+      "externalId": "860237261613",
+      "title": "Apple MacBook Pro 13\" M2 2022 A2338 Logic Board 8GB 512GB 820-02773-05",
+      "description": "Pulled from a working unit, professionally tested · Buy It Now (Parts&Macs).",
+      "url": "https://www.ebay.com/itm/860237261613",
+      "imageUrl": "https://i.ebayimg.com/images/g/my8AAeSwRI9pbo8L/s-l1200.webp",
+      "priceRaw": "Buy It Now (eBay)",
+      "location": "eBay.com (Parts&Macs)",
+      "priceCzk": null,
+      "currency": null,
+      "id": "ebay_com:860237261613",
+      "chip": "M2",
+      "category": "logic_board",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed",
+        "tested_working"
+      ],
+      "specs": {
+        "boardCode": "820-02773-05",
+        "ram": "8 GB",
+        "ssd": "512 GB"
+      },
+      "relevanceScore": 100,
+      "firstSeenAt": "2027-01-02T14:28:08.916Z",
+      "lastSeenAt": "2027-01-02T14:28:08.916Z"
+    },
+    {
+      "source": "aliexpress",
+      "sourceLabel": "AliExpress (4.9★)",
+      "sourceType": "eshop",
+      "externalId": "1005008706153091",
+      "title": "Original A2338 M2 Logic Board 820-02773-05 + Touch ID (8GB/16GB, 256GB-1TB)",
+      "description": "Otestovaná originální deska M2 820-02773-05 včetně spárovaného Touch ID · 3 měsíce záruka, 4.9★ (72 recenzí), volba CPU M2 v nabídce.",
+      "url": "https://fr.aliexpress.com/item/1005008706153091.html",
+      "priceRaw": "Viz varianty (M2)",
+      "location": "AliExpress (YOPOLEAN 4.9★)",
+      "priceCzk": 50,
+      "currency": "EUR",
+      "id": "aliexpress:1005008706153091",
+      "chip": "M2",
+      "category": "logic_board",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed",
+        "tested_working"
+      ],
+      "specs": {
+        "boardCode": "820-02773-05",
+        "ram": "8 GB",
+        "ssd": "256 GB"
+      },
+      "relevanceScore": 100,
+      "firstSeenAt": "2027-01-02T14:28:08.916Z",
+      "lastSeenAt": "2027-01-02T14:28:08.916Z"
+    },
+    {
+      "source": "placedumac",
+      "sourceLabel": "Place du Mac (EU)",
+      "sourceType": "eshop",
+      "externalId": "cm-mbp13-m2-2022",
+      "title": "Logic Board for MacBook Pro 13\" (A2338, M2, 2022) – CM-MBP13-M2-2022",
+      "description": "Specialista na Mac díly od roku 2006 (doručuje do ČR) · základní deska pro A2338 M2 2022.",
+      "url": "https://placedumac.com/en/244-motherboard-macbook-pro",
+      "priceRaw": "Viz varianty (do €530)",
+      "location": "EU (Place du Mac)",
+      "priceCzk": 13356,
+      "currency": "EUR",
+      "id": "placedumac:cm-mbp13-m2-2022",
+      "chip": "M2",
+      "category": "logic_board",
+      "warnings": [],
+      "positives": [
+        "m2_confirmed"
+      ],
+      "specs": {},
+      "relevanceScore": 97,
+      "firstSeenAt": "2027-01-02T14:28:08.916Z",
+      "lastSeenAt": "2027-01-02T14:28:08.916Z"
     },
     {
       "source": "aukro",
@@ -1523,6 +1691,12 @@
     "pulledmacparts:58636934119808",
     "marktplaats:m2481837856",
     "marktplaats:m2482206781",
-    "bazos:228364778"
+    "bazos:228364778",
+    "avenuemac:a2338-m2-board",
+    "pulledmacparts:nl-moederbord-a2338-m2",
+    "placedumac:cm-mbp13-m2-2022",
+    "ebay_de:358148338707",
+    "ebay_com:860237261613",
+    "aliexpress:1005008706153091"
   ]
 }
